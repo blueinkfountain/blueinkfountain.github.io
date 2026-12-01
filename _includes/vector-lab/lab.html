@@ -1,0 +1,22 @@
+  <div class="dl-layout">
+    <aside class="dl-side" aria-label="Vector field parameters">
+{% if page.vl_mode == '3d' %}
+{% include vector-lab/controls-3d.html %}
+{% else %}
+{% include vector-lab/controls-2d.html %}
+{% endif %}
+    </aside>
+    <section class="dl-plot-panel" aria-label="Vector field visualisation">
+      <div class="dl-panel-top"><strong id="dl-graph-label">Flow</strong><div class="dl-panel-actions"><button id="dl-fit" class="dl-button" type="button">Fit view</button><span id="dl-status">Ready</span></div></div>
+      <div class="dl-canvas-wrap">
+        <canvas id="dl-canvas" tabindex="0" aria-label="{% if page.vl_mode == '3d' %}Drag to pan. Shift+drag to rotate. Scroll to zoom.{% else %}Click to drop a probe. Drag to pan. Scroll to zoom.{% endif %}"></canvas>
+        <div id="vl-legend" class="vl-legend" hidden><span id="vl-legend-title" class="vl-legend-title"></span><span id="vl-legend-min"></span><span class="vl-legend-bar"></span><span id="vl-legend-max"></span></div>
+        <div id="dl-coordinates"></div>
+      </div>
+      <div class="dl-playbar">
+        <div class="dl-controls"><button class="dl-button dl-primary" id="dl-play" type="button">▶ Play</button><button class="dl-button" id="dl-reset-time" type="button">↺</button><output id="dl-time-value">t = 0</output><select id="dl-speed" class="dl-input" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+        <input id="dl-time" class="dl-range" type="range" min="0" max="30" value="0" step="0.001" aria-label="Drag to seek simulation time">
+        <div id="dl-result" class="dl-result" role="status"></div>
+      </div>
+    </section>
+  </div>

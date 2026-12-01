@@ -9,3 +9,5 @@ has_toc: false
 # Math Programs
 
 [ODE Lab]({{ '/docs/Works/Euler-Method.html' | relative_url }})
+
+[Vector Field Lab]({{ '/docs/Works/Vector-Field-Lab.html' | relative_url }})

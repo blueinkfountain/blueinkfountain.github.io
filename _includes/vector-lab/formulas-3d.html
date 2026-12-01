@@ -1,0 +1,22 @@
+{% raw %}
+  <div class="vl-formula-card">
+    <section class="vl-formula-box">
+      <h2>발산 · Divergence</h2>
+      $$\nabla\cdot\mathbf F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}$$
+      <p>흐름을 따라 움직이는 작은 덩어리 \(E_t\)의 부피 \(V(t)\)가 변하는 비율:
+        \(\displaystyle\frac{1}{V}\frac{dV}{dt}\to\nabla\cdot\mathbf F\), 즉 \(V(t)\approx V_0\,e^{\int_0^t\nabla\cdot\mathbf F\,ds}\).</p>
+      <p>Gauss 정리: \(\displaystyle\iint_{\partial E}\mathbf F\cdot\mathbf n\,dS=\iiint_E\nabla\cdot\mathbf F\,dV\)</p>
+    </section>
+    <section class="vl-formula-box">
+      <h2>회전 · Curl</h2>
+      $$\nabla\times\mathbf F=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\ \partial_x&\partial_y&\partial_z\\ P&Q&R\end{vmatrix}=\big(R_y-Q_z,\;P_z-R_x,\;Q_x-P_y\big)$$
+      <p>축이 단위벡터 \(\mathbf n\)인 바람개비의 각속도는 \(\omega=\tfrac12(\nabla\times\mathbf F)\cdot\mathbf n\).
+        \(\mathbf n\)이 \(\nabla\times\mathbf F\)와 같은 방향일 때 최대 \(\tfrac12|\nabla\times\mathbf F|\)가 된다 — 회전축의 방향이 curl의 방향이다.</p>
+      <p>Stokes 정리: \(\displaystyle\oint_{\partial S}\mathbf F\cdot d\mathbf r=\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS\)</p>
+    </section>
+    <section class="vl-formula-box" aria-live="polite">
+      <h2>현재 벡터장</h2>
+      <div id="vl-current"></div>
+    </section>
+  </div>
+{% endraw %}

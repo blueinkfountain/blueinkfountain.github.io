@@ -1,0 +1,24 @@
+      <div class="dl-section"><div class="dl-heading">Vector field</div>
+        <select id="vl-preset" class="dl-input" aria-label="Example vector field"><option value="">Custom</option></select>
+        <label class="dl-label" for="vl-p">P(x, y, z, t) =</label><textarea id="vl-p" class="dl-input dl-formula" rows="1" placeholder="LaTeX · e.g. -y" spellcheck="false"></textarea>
+        <label class="dl-label" for="vl-q">Q(x, y, z, t) =</label><textarea id="vl-q" class="dl-input dl-formula" rows="1" placeholder="LaTeX · e.g. x" spellcheck="false"></textarea>
+        <label class="dl-label" for="vl-r">R(x, y, z, t) =</label><textarea id="vl-r" class="dl-input dl-formula" rows="1" placeholder="LaTeX · e.g. 0" spellcheck="false"></textarea>
+        <p class="dl-error" id="vl-error" role="alert" hidden></p>
+      </div>
+      <div class="dl-section"><div class="dl-heading">Display</div>
+        <label>Arrow colour<select id="vl-color" class="dl-input"><option value="div" selected>Divergence ∇·F</option><option value="curl">Curl magnitude |∇×F|</option><option value="plain">Plain</option></select></label>
+        <label class="dl-check"><input type="checkbox" id="vl-arrows" checked> Vector arrows</label>
+        <label class="dl-check"><input type="checkbox" id="vl-trails" checked> Particle trails</label>
+        <label class="dl-check"><input type="checkbox" id="vl-box" checked> Bounding box</label>
+        <div class="dl-pair"><label>Particles N<input class="dl-input" type="number" id="vl-n" min="10" max="3000" step="10" value="600"></label><label>Lifetime (0 = ∞)<input class="dl-input" type="number" id="vl-life" min="0" max="1000" step="any" value="6"></label></div>
+        <div class="dl-pair"><label>Method<select id="vl-method" class="dl-input"><option value="rk4">RK4</option><option value="euler">Euler</option></select></label><label>Step h<input id="vl-step" class="dl-input" type="number" min="0.001" max="0.1" step="any" value="0.01"></label></div>
+        <div class="dl-pair"><label>Box half-width L<input id="vl-box-size" class="dl-input" type="number" min="0.5" max="50" step="any" value="3"></label><label>Max time tₘₐₓ<input id="vl-tmax" class="dl-input" type="number" min="1" max="1000" step="any" value="30"></label></div>
+        <button class="dl-button" type="button" id="vl-respawn">Respawn particles</button>
+      </div>
+      <div class="dl-section"><div class="dl-heading">Probe <button class="dl-button" type="button" id="vl-clear-probes">Clear</button></div>
+        <p class="vl-hint">A small material sphere carried by the flow (volume → ∇·F) with a paddle wheel whose axis is n (spin = ½(∇×F)·n).</p>
+        <div class="vl-triple"><label>x₀<input id="vl-px" class="dl-input" type="number" step="any" value="1.5"></label><label>y₀<input id="vl-py" class="dl-input" type="number" step="any" value="0"></label><label>z₀<input id="vl-pz" class="dl-input" type="number" step="any" value="0"></label></div>
+        <div class="dl-pair"><label>Radius r₀<input id="vl-radius" class="dl-input" type="number" min="0.02" max="5" step="any" value="0.4"></label><label>Paddle axis n<select id="vl-axis" class="dl-input"><option value="curl">along ∇×F</option><option value="x">x</option><option value="y">y</option><option value="z">z</option></select></label></div>
+        <button class="dl-button dl-primary" type="button" id="vl-place" style="width:100%;margin-top:10px">Place probe</button>
+        <div id="vl-metrics" class="vl-metrics" aria-live="polite">—</div>
+      </div>

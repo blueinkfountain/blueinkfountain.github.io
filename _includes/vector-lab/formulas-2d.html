@@ -1,0 +1,24 @@
+{% raw %}
+  <div class="vl-formula-card">
+    <section class="vl-formula-box">
+      <h2>발산 · Divergence</h2>
+      $$\nabla\cdot\mathbf F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}$$
+      <p>흐름을 따라 움직이는 작은 영역 \(D_t\)의 넓이 \(A(t)\)가 변하는 비율:
+        \(\displaystyle\frac{1}{A}\frac{dA}{dt}\to\nabla\cdot\mathbf F\), 즉 \(A(t)\approx A_0\,e^{\int_0^t\nabla\cdot\mathbf F\,ds}\).
+        양수이면 퍼져 나가고(source, 빨강), 음수이면 모여든다(sink, 파랑).</p>
+      <p>발산 정리: \(\displaystyle\oint_{\partial D}\mathbf F\cdot\mathbf n\,ds=\iint_D\nabla\cdot\mathbf F\,dA\)</p>
+    </section>
+    <section class="vl-formula-box">
+      <h2>회전 · Curl</h2>
+      $$(\nabla\times\mathbf F)\cdot\mathbf k=\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}$$
+      <p>흐름에 놓인 작은 바람개비(paddle wheel)의 각속도:
+        \(\omega=\tfrac12(\nabla\times\mathbf F)\cdot\mathbf k\). 양수이면 반시계, 음수이면 시계 방향으로 돈다.
+        입자가 원을 그리며 돌아도 바람개비는 돌지 않을 수 있다 — <em>Irrotational vortex</em> 예제.</p>
+      <p>Green 정리: \(\displaystyle\oint_{\partial D}\mathbf F\cdot d\mathbf r=\iint_D(\nabla\times\mathbf F)\cdot\mathbf k\,dA\)</p>
+    </section>
+    <section class="vl-formula-box" aria-live="polite">
+      <h2>현재 벡터장</h2>
+      <div id="vl-current"></div>
+    </section>
+  </div>
+{% endraw %}

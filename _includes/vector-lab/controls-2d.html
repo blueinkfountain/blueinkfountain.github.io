@@ -1,0 +1,19 @@
+      <div class="dl-section"><div class="dl-heading">Vector field</div>
+        <select id="vl-preset" class="dl-input" aria-label="Example vector field"><option value="">Custom</option></select>
+        <label class="dl-label" for="vl-p">P(x, y, t) =</label><textarea id="vl-p" class="dl-input dl-formula" rows="1" placeholder="LaTeX · e.g. -y" spellcheck="false"></textarea>
+        <label class="dl-label" for="vl-q">Q(x, y, t) =</label><textarea id="vl-q" class="dl-input dl-formula" rows="1" placeholder="LaTeX · e.g. x" spellcheck="false"></textarea>
+        <p class="dl-error" id="vl-error" role="alert" hidden></p>
+      </div>
+      <div class="dl-section"><div class="dl-heading">Display</div>
+        <label>Background<select id="vl-heat" class="dl-input"><option value="div" selected>Divergence ∇·F</option><option value="curl">Curl (∇×F)·k</option><option value="none">None</option></select></label>
+        <label class="dl-check"><input type="checkbox" id="vl-arrows" checked> Vector arrows</label>
+        <label class="dl-check"><input type="checkbox" id="vl-trails" checked> Particle trails</label>
+        <div class="dl-pair"><label>Particles N<input class="dl-input" type="number" id="vl-n" min="10" max="3000" step="10" value="500"></label><label>Lifetime (0 = ∞)<input class="dl-input" type="number" id="vl-life" min="0" max="1000" step="any" value="6"></label></div>
+        <div class="dl-pair"><label>Method<select id="vl-method" class="dl-input"><option value="rk4">RK4</option><option value="euler">Euler</option></select></label><label>Step h<input id="vl-step" class="dl-input" type="number" min="0.001" max="0.1" step="any" value="0.01"></label></div>
+        <div class="dl-pair"><label>Max time tₘₐₓ<input id="vl-tmax" class="dl-input" type="number" min="1" max="1000" step="any" value="30"></label><button class="dl-button" type="button" id="vl-respawn">Respawn</button></div>
+      </div>
+      <div class="dl-section"><div class="dl-heading">Probe <button class="dl-button" type="button" id="vl-clear-probes">Clear</button></div>
+        <p class="vl-hint">Click the plot to drop a probe: a material loop carried by the flow (area → ∇·F) with a paddle wheel at its centre (spin → curl).</p>
+        <label>Probe radius r₀<input id="vl-radius" class="dl-input" type="number" min="0.02" max="5" step="any" value="0.3"></label>
+        <div id="vl-metrics" class="vl-metrics" aria-live="polite">—</div>
+      </div>
