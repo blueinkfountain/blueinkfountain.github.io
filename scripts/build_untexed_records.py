@@ -42,6 +42,13 @@ GRID_TEMPLATE_PDF = REFERENCE_DIR / "grid_template.pdf"
 # =========================================================
 
 RENDER_SCALE = 2.0
+# The reference PDFs (ink_100 / grid_template) are 445 x 594 pt (reMarkable 2 export).
+# Pages with the same 3:4 shape but another size (Paper Pro export, e.g. 514 x 685 pt)
+# are rendered at a scale that makes them as many pixels wide as a 445 pt page would be,
+# so ink percentages keep the original yardstick. Pages that are 445 pt wide, or are not
+# 3:4 (odd custom pages), keep the plain RENDER_SCALE exactly as before.
+REFERENCE_PAGE_WIDTH = 445.0
+PAGE_RATIO_TOLERANCE = 0.015
 TEMPLATE_DIFF_THRESHOLD = 20
 MAX_INK_GRAY = 220
 MAX_ALIGNMENT_SHIFT = 3
@@ -184,9 +191,27 @@ def is_note_pdf(date_dir, path):
 # PDF rendering
 # =========================================================
 
+def page_render_scale(page):
+    width = float(page.rect.width)
+    height = float(page.rect.height)
+
+    if width <= 0 or height <= 0:
+        return RENDER_SCALE
+
+    if abs(width - REFERENCE_PAGE_WIDTH) <= 1.0:
+        return RENDER_SCALE
+
+    if abs(width / height - 0.75) > PAGE_RATIO_TOLERANCE:
+        return RENDER_SCALE
+
+    return RENDER_SCALE * REFERENCE_PAGE_WIDTH / width
+
+
 def render_page_gray(page):
+    scale = page_render_scale(page)
+
     pix = page.get_pixmap(
-        matrix=fitz.Matrix(RENDER_SCALE, RENDER_SCALE),
+        matrix=fitz.Matrix(scale, scale),
         colorspace=fitz.csGRAY,
         alpha=False,
     )
