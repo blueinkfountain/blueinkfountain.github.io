@@ -96616,29 +96616,30 @@ records:
       Road to GTM/Algebra: 113.9
       Road to GTM/Algebra/Group Theory: 21.4
       Road to GTM/Algebra/Module Theory: 92.5
-      Road to GTM/Calculus: 138.1
+      Road to GTM/Analysis: 138.1
+      Road to GTM/Analysis/Calculus: 138.1
     file_ink_percent:
       Road to GTM/Algebra/Group Theory/Semi-direct product.pdf: 21.4
       Road to GTM/Algebra/Module Theory/Generation of modules.pdf: 38.9
       Road to GTM/Algebra/Module Theory/Tensor product.pdf: 53.6
-      Road to GTM/Calculus/1. Series.pdf: 0.0
-      Road to GTM/Calculus/10. Multivariable function.pdf: 0.0
-      Road to GTM/Calculus/11. Min-Max problem and Higher order derivatives.pdf: 0.0
-      Road to GTM/Calculus/12. Multivarable Vector function.pdf: 0.0
-      Road to GTM/Calculus/13. Vector field and Line integral.pdf: 0.0
-      Road to GTM/Calculus/14. Multiple integral.pdf: 0.0
-      Road to GTM/Calculus/15. Green theorem.pdf: 0.0
-      Road to GTM/Calculus/16. Surface.pdf: 0.0
-      Road to GTM/Calculus/17. Divergence theorem.pdf: 0.0
-      Road to GTM/Calculus/18. Stokes's theorem.pdf: 0.0
-      Road to GTM/Calculus/2. Power series.pdf: 0.0
-      Road to GTM/Calculus/3. Taylor Series.pdf: 59.9
-      Road to GTM/Calculus/4,5 Coordinate space and Vector.pdf: 0.0
-      Road to GTM/Calculus/6. Linear transformation.pdf: 0.0
-      Road to GTM/Calculus/7. Linear operator and Determinant.pdf: 0.0
-      Road to GTM/Calculus/8. Outer product.pdf: 0.0
-      Road to GTM/Calculus/9. Curves.pdf: 0.0
-      Road to GTM/Calculus/Gradient and Jacobian.pdf: 78.2
+      Road to GTM/Analysis/Calculus/1. Series.pdf: 0.0
+      Road to GTM/Analysis/Calculus/10. Multivariable function.pdf: 0.0
+      Road to GTM/Analysis/Calculus/11. Min-Max problem and Higher order derivatives.pdf: 0.0
+      Road to GTM/Analysis/Calculus/12. Multivarable Vector function.pdf: 0.0
+      Road to GTM/Analysis/Calculus/13. Vector field and Line integral.pdf: 0.0
+      Road to GTM/Analysis/Calculus/14. Multiple integral.pdf: 0.0
+      Road to GTM/Analysis/Calculus/15. Green theorem.pdf: 0.0
+      Road to GTM/Analysis/Calculus/16. Surface.pdf: 0.0
+      Road to GTM/Analysis/Calculus/17. Divergence theorem.pdf: 0.0
+      Road to GTM/Analysis/Calculus/18. Stokes's theorem.pdf: 0.0
+      Road to GTM/Analysis/Calculus/2. Power series.pdf: 0.0
+      Road to GTM/Analysis/Calculus/3. Taylor Series.pdf: 59.9
+      Road to GTM/Analysis/Calculus/4,5 Coordinate space and Vector.pdf: 0.0
+      Road to GTM/Analysis/Calculus/6. Linear transformation.pdf: 0.0
+      Road to GTM/Analysis/Calculus/7. Linear operator and Determinant.pdf: 0.0
+      Road to GTM/Analysis/Calculus/8. Outer product.pdf: 0.0
+      Road to GTM/Analysis/Calculus/9. Curves.pdf: 0.0
+      Road to GTM/Analysis/Calculus/Gradient and Jacobian.pdf: 78.2
       Study plan.pdf: 16.5
     subjects:
     - name: Research
@@ -96815,7 +96816,7 @@ records:
       - name: Analysis
         label: Analysis
         raw_path: Road to GTM/Analysis
-        ink_added_percent: 0.0
+        ink_added_percent: 138.1
         files:
         - name: Exponential and Logarithmic
           raw_path: Road to GTM/Analysis/Exponential and Logarithmic.pdf
@@ -96823,6 +96824,102 @@ records:
           total_ink_percent: 48.9
           url: /untexed-current/Road%20to%20GTM/Analysis/Exponential%20and%20Logarithmic.pdf
         folders:
+        - name: Calculus
+          label: Calculus
+          raw_path: Road to GTM/Analysis/Calculus
+          ink_added_percent: 138.1
+          files:
+          - name: 1. Series
+            raw_path: Road to GTM/Analysis/Calculus/1. Series.pdf
+            ink_added_percent: 0.0
+            total_ink_percent: 0.0
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/1.%20Series.pdf
+          - name: 10. Multivariable function
+            raw_path: Road to GTM/Analysis/Calculus/10. Multivariable function.pdf
+            ink_added_percent: 0.0
+            total_ink_percent: 0.0
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/10.%20Multivariable%20function.pdf
+          - name: 11. Min-Max problem and Higher order derivatives
+            raw_path: Road to GTM/Analysis/Calculus/11. Min-Max problem and Higher order derivatives.pdf
+            ink_added_percent: 0.0
+            total_ink_percent: 0.0
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/11.%20Min-Max%20problem%20and%20Higher%20order%20derivatives.pdf
+          - name: 12. Multivarable Vector function
+            raw_path: Road to GTM/Analysis/Calculus/12. Multivarable Vector function.pdf
+            ink_added_percent: 0.0
+            total_ink_percent: 0.0
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/12.%20Multivarable%20Vector%20function.pdf
+          - name: 13. Vector field and Line integral
+            raw_path: Road to GTM/Analysis/Calculus/13. Vector field and Line integral.pdf
+            ink_added_percent: 0.0
+            total_ink_percent: 0.0
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/13.%20Vector%20field%20and%20Line%20integral.pdf
+          - name: 14. Multiple integral
+            raw_path: Road to GTM/Analysis/Calculus/14. Multiple integral.pdf
+            ink_added_percent: 0.0
+            total_ink_percent: 0.0
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/14.%20Multiple%20integral.pdf
+          - name: 15. Green theorem
+            raw_path: Road to GTM/Analysis/Calculus/15. Green theorem.pdf
+            ink_added_percent: 0.0
+            total_ink_percent: 0.0
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/15.%20Green%20theorem.pdf
+          - name: 16. Surface
+            raw_path: Road to GTM/Analysis/Calculus/16. Surface.pdf
+            ink_added_percent: 0.0
+            total_ink_percent: 0.0
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/16.%20Surface.pdf
+          - name: 17. Divergence theorem
+            raw_path: Road to GTM/Analysis/Calculus/17. Divergence theorem.pdf
+            ink_added_percent: 0.0
+            total_ink_percent: 0.0
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/17.%20Divergence%20theorem.pdf
+          - name: 18. Stokes's theorem
+            raw_path: Road to GTM/Analysis/Calculus/18. Stokes's theorem.pdf
+            ink_added_percent: 0.0
+            total_ink_percent: 0.0
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/18.%20Stokes%27s%20theorem.pdf
+          - name: 2. Power series
+            raw_path: Road to GTM/Analysis/Calculus/2. Power series.pdf
+            ink_added_percent: 0.0
+            total_ink_percent: 0.0
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/2.%20Power%20series.pdf
+          - name: 3. Taylor Series
+            raw_path: Road to GTM/Analysis/Calculus/3. Taylor Series.pdf
+            ink_added_percent: 59.9
+            total_ink_percent: 59.9
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/3.%20Taylor%20Series.pdf
+          - name: 4,5 Coordinate space and Vector
+            raw_path: Road to GTM/Analysis/Calculus/4,5 Coordinate space and Vector.pdf
+            ink_added_percent: 0.0
+            total_ink_percent: 0.0
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/4%2C5%20Coordinate%20space%20and%20Vector.pdf
+          - name: 6. Linear transformation
+            raw_path: Road to GTM/Analysis/Calculus/6. Linear transformation.pdf
+            ink_added_percent: 0.0
+            total_ink_percent: 0.0
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/6.%20Linear%20transformation.pdf
+          - name: 7. Linear operator and Determinant
+            raw_path: Road to GTM/Analysis/Calculus/7. Linear operator and Determinant.pdf
+            ink_added_percent: 0.0
+            total_ink_percent: 0.0
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/7.%20Linear%20operator%20and%20Determinant.pdf
+          - name: 8. Outer product
+            raw_path: Road to GTM/Analysis/Calculus/8. Outer product.pdf
+            ink_added_percent: 0.0
+            total_ink_percent: 0.0
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/8.%20Outer%20product.pdf
+          - name: 9. Curves
+            raw_path: Road to GTM/Analysis/Calculus/9. Curves.pdf
+            ink_added_percent: 0.0
+            total_ink_percent: 0.0
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/9.%20Curves.pdf
+          - name: Gradient and Jacobian
+            raw_path: Road to GTM/Analysis/Calculus/Gradient and Jacobian.pdf
+            ink_added_percent: 78.2
+            total_ink_percent: 78.2
+            url: /untexed-current/Road%20to%20GTM/Analysis/Calculus/Gradient%20and%20Jacobian.pdf
+          folders: []
         - name: Complex Anaylsis
           label: Complex Anaylsis
           raw_path: Road to GTM/Analysis/Complex Anaylsis
@@ -96926,102 +97023,6 @@ records:
             total_ink_percent: 94.7
             url: /untexed-current/Road%20to%20GTM/Analysis/Measure%20Theory/Semi-Continuous.pdf
           folders: []
-      - name: Calculus
-        label: Calculus
-        raw_path: Road to GTM/Calculus
-        ink_added_percent: 138.1
-        files:
-        - name: 1. Series
-          raw_path: Road to GTM/Calculus/1. Series.pdf
-          ink_added_percent: 0.0
-          total_ink_percent: 0.0
-          url: /untexed-current/Road%20to%20GTM/Calculus/1.%20Series.pdf
-        - name: 10. Multivariable function
-          raw_path: Road to GTM/Calculus/10. Multivariable function.pdf
-          ink_added_percent: 0.0
-          total_ink_percent: 0.0
-          url: /untexed-current/Road%20to%20GTM/Calculus/10.%20Multivariable%20function.pdf
-        - name: 11. Min-Max problem and Higher order derivatives
-          raw_path: Road to GTM/Calculus/11. Min-Max problem and Higher order derivatives.pdf
-          ink_added_percent: 0.0
-          total_ink_percent: 0.0
-          url: /untexed-current/Road%20to%20GTM/Calculus/11.%20Min-Max%20problem%20and%20Higher%20order%20derivatives.pdf
-        - name: 12. Multivarable Vector function
-          raw_path: Road to GTM/Calculus/12. Multivarable Vector function.pdf
-          ink_added_percent: 0.0
-          total_ink_percent: 0.0
-          url: /untexed-current/Road%20to%20GTM/Calculus/12.%20Multivarable%20Vector%20function.pdf
-        - name: 13. Vector field and Line integral
-          raw_path: Road to GTM/Calculus/13. Vector field and Line integral.pdf
-          ink_added_percent: 0.0
-          total_ink_percent: 0.0
-          url: /untexed-current/Road%20to%20GTM/Calculus/13.%20Vector%20field%20and%20Line%20integral.pdf
-        - name: 14. Multiple integral
-          raw_path: Road to GTM/Calculus/14. Multiple integral.pdf
-          ink_added_percent: 0.0
-          total_ink_percent: 0.0
-          url: /untexed-current/Road%20to%20GTM/Calculus/14.%20Multiple%20integral.pdf
-        - name: 15. Green theorem
-          raw_path: Road to GTM/Calculus/15. Green theorem.pdf
-          ink_added_percent: 0.0
-          total_ink_percent: 0.0
-          url: /untexed-current/Road%20to%20GTM/Calculus/15.%20Green%20theorem.pdf
-        - name: 16. Surface
-          raw_path: Road to GTM/Calculus/16. Surface.pdf
-          ink_added_percent: 0.0
-          total_ink_percent: 0.0
-          url: /untexed-current/Road%20to%20GTM/Calculus/16.%20Surface.pdf
-        - name: 17. Divergence theorem
-          raw_path: Road to GTM/Calculus/17. Divergence theorem.pdf
-          ink_added_percent: 0.0
-          total_ink_percent: 0.0
-          url: /untexed-current/Road%20to%20GTM/Calculus/17.%20Divergence%20theorem.pdf
-        - name: 18. Stokes's theorem
-          raw_path: Road to GTM/Calculus/18. Stokes's theorem.pdf
-          ink_added_percent: 0.0
-          total_ink_percent: 0.0
-          url: /untexed-current/Road%20to%20GTM/Calculus/18.%20Stokes%27s%20theorem.pdf
-        - name: 2. Power series
-          raw_path: Road to GTM/Calculus/2. Power series.pdf
-          ink_added_percent: 0.0
-          total_ink_percent: 0.0
-          url: /untexed-current/Road%20to%20GTM/Calculus/2.%20Power%20series.pdf
-        - name: 3. Taylor Series
-          raw_path: Road to GTM/Calculus/3. Taylor Series.pdf
-          ink_added_percent: 59.9
-          total_ink_percent: 59.9
-          url: /untexed-current/Road%20to%20GTM/Calculus/3.%20Taylor%20Series.pdf
-        - name: 4,5 Coordinate space and Vector
-          raw_path: Road to GTM/Calculus/4,5 Coordinate space and Vector.pdf
-          ink_added_percent: 0.0
-          total_ink_percent: 0.0
-          url: /untexed-current/Road%20to%20GTM/Calculus/4%2C5%20Coordinate%20space%20and%20Vector.pdf
-        - name: 6. Linear transformation
-          raw_path: Road to GTM/Calculus/6. Linear transformation.pdf
-          ink_added_percent: 0.0
-          total_ink_percent: 0.0
-          url: /untexed-current/Road%20to%20GTM/Calculus/6.%20Linear%20transformation.pdf
-        - name: 7. Linear operator and Determinant
-          raw_path: Road to GTM/Calculus/7. Linear operator and Determinant.pdf
-          ink_added_percent: 0.0
-          total_ink_percent: 0.0
-          url: /untexed-current/Road%20to%20GTM/Calculus/7.%20Linear%20operator%20and%20Determinant.pdf
-        - name: 8. Outer product
-          raw_path: Road to GTM/Calculus/8. Outer product.pdf
-          ink_added_percent: 0.0
-          total_ink_percent: 0.0
-          url: /untexed-current/Road%20to%20GTM/Calculus/8.%20Outer%20product.pdf
-        - name: 9. Curves
-          raw_path: Road to GTM/Calculus/9. Curves.pdf
-          ink_added_percent: 0.0
-          total_ink_percent: 0.0
-          url: /untexed-current/Road%20to%20GTM/Calculus/9.%20Curves.pdf
-        - name: Gradient and Jacobian
-          raw_path: Road to GTM/Calculus/Gradient and Jacobian.pdf
-          ink_added_percent: 78.2
-          total_ink_percent: 78.2
-          url: /untexed-current/Road%20to%20GTM/Calculus/Gradient%20and%20Jacobian.pdf
-        folders: []
     - name: Solution
       ink_added_percent: 0.0
       files:
@@ -98421,41 +98422,41 @@ records:
         url: /untexed-current/Study%20plan.pdf
       folders: []
     added:
-    - path: Road to GTM/Calculus/Gradient and Jacobian
+    - path: Road to GTM/Analysis/Calculus/Gradient and Jacobian
       ink_added_percent: 78.2
-    - path: Road to GTM/Calculus/3. Taylor Series
+    - path: Road to GTM/Analysis/Calculus/3. Taylor Series
       ink_added_percent: 59.9
-    - path: Road to GTM/Calculus/1. Series
+    - path: Road to GTM/Analysis/Calculus/1. Series
       ink_added_percent: 0.0
-    - path: Road to GTM/Calculus/10. Multivariable function
+    - path: Road to GTM/Analysis/Calculus/10. Multivariable function
       ink_added_percent: 0.0
-    - path: Road to GTM/Calculus/11. Min-Max problem and Higher order derivatives
+    - path: Road to GTM/Analysis/Calculus/11. Min-Max problem and Higher order derivatives
       ink_added_percent: 0.0
-    - path: Road to GTM/Calculus/12. Multivarable Vector function
+    - path: Road to GTM/Analysis/Calculus/12. Multivarable Vector function
       ink_added_percent: 0.0
-    - path: Road to GTM/Calculus/13. Vector field and Line integral
+    - path: Road to GTM/Analysis/Calculus/13. Vector field and Line integral
       ink_added_percent: 0.0
-    - path: Road to GTM/Calculus/14. Multiple integral
+    - path: Road to GTM/Analysis/Calculus/14. Multiple integral
       ink_added_percent: 0.0
-    - path: Road to GTM/Calculus/15. Green theorem
+    - path: Road to GTM/Analysis/Calculus/15. Green theorem
       ink_added_percent: 0.0
-    - path: Road to GTM/Calculus/16. Surface
+    - path: Road to GTM/Analysis/Calculus/16. Surface
       ink_added_percent: 0.0
-    - path: Road to GTM/Calculus/17. Divergence theorem
+    - path: Road to GTM/Analysis/Calculus/17. Divergence theorem
       ink_added_percent: 0.0
-    - path: Road to GTM/Calculus/18. Stokes's theorem
+    - path: Road to GTM/Analysis/Calculus/18. Stokes's theorem
       ink_added_percent: 0.0
-    - path: Road to GTM/Calculus/2. Power series
+    - path: Road to GTM/Analysis/Calculus/2. Power series
       ink_added_percent: 0.0
-    - path: Road to GTM/Calculus/4,5 Coordinate space and Vector
+    - path: Road to GTM/Analysis/Calculus/4,5 Coordinate space and Vector
       ink_added_percent: 0.0
-    - path: Road to GTM/Calculus/6. Linear transformation
+    - path: Road to GTM/Analysis/Calculus/6. Linear transformation
       ink_added_percent: 0.0
-    - path: Road to GTM/Calculus/7. Linear operator and Determinant
+    - path: Road to GTM/Analysis/Calculus/7. Linear operator and Determinant
       ink_added_percent: 0.0
-    - path: Road to GTM/Calculus/8. Outer product
+    - path: Road to GTM/Analysis/Calculus/8. Outer product
       ink_added_percent: 0.0
-    - path: Road to GTM/Calculus/9. Curves
+    - path: Road to GTM/Analysis/Calculus/9. Curves
       ink_added_percent: 0.0
     modified:
     - path: Road to GTM/Algebra/Module Theory/Tensor product
@@ -98468,6 +98469,7 @@ records:
       ink_added_percent: 16.5
     moved_renamed: []
     deleted: []
+    note: 왜 또 난 미적분학을 하고 있는 걸까
     file_total_ink_percent:
       Arbitrary.pdf: 591.9
       Research/Galois Dream/1. Differential Ring.pdf: 69.1
@@ -98493,6 +98495,24 @@ records:
       Road to GTM/Algebra/Module Theory/Generation of modules.pdf: 137.7
       Road to GTM/Algebra/Module Theory/Tensor product.pdf: 54.8
       Road to GTM/Algebra/The Operations.pdf: 6.3
+      Road to GTM/Analysis/Calculus/1. Series.pdf: 0.0
+      Road to GTM/Analysis/Calculus/10. Multivariable function.pdf: 0.0
+      Road to GTM/Analysis/Calculus/11. Min-Max problem and Higher order derivatives.pdf: 0.0
+      Road to GTM/Analysis/Calculus/12. Multivarable Vector function.pdf: 0.0
+      Road to GTM/Analysis/Calculus/13. Vector field and Line integral.pdf: 0.0
+      Road to GTM/Analysis/Calculus/14. Multiple integral.pdf: 0.0
+      Road to GTM/Analysis/Calculus/15. Green theorem.pdf: 0.0
+      Road to GTM/Analysis/Calculus/16. Surface.pdf: 0.0
+      Road to GTM/Analysis/Calculus/17. Divergence theorem.pdf: 0.0
+      Road to GTM/Analysis/Calculus/18. Stokes's theorem.pdf: 0.0
+      Road to GTM/Analysis/Calculus/2. Power series.pdf: 0.0
+      Road to GTM/Analysis/Calculus/3. Taylor Series.pdf: 59.9
+      Road to GTM/Analysis/Calculus/4,5 Coordinate space and Vector.pdf: 0.0
+      Road to GTM/Analysis/Calculus/6. Linear transformation.pdf: 0.0
+      Road to GTM/Analysis/Calculus/7. Linear operator and Determinant.pdf: 0.0
+      Road to GTM/Analysis/Calculus/8. Outer product.pdf: 0.0
+      Road to GTM/Analysis/Calculus/9. Curves.pdf: 0.0
+      Road to GTM/Analysis/Calculus/Gradient and Jacobian.pdf: 78.2
       Road to GTM/Analysis/Complex Anaylsis/1. Complex numbers.pdf: 10.9
       Road to GTM/Analysis/Complex Anaylsis/2. Holomorphic function.pdf: 0.0
       Road to GTM/Analysis/Exponential and Logarithmic.pdf: 48.9
@@ -98511,24 +98531,6 @@ records:
       Road to GTM/Analysis/Measure Theory/6.3 Riesz Representation Theorem.pdf: 1127.2
       Road to GTM/Analysis/Measure Theory/7. Convex function.pdf: 42.1
       Road to GTM/Analysis/Measure Theory/Semi-Continuous.pdf: 94.7
-      Road to GTM/Calculus/1. Series.pdf: 0.0
-      Road to GTM/Calculus/10. Multivariable function.pdf: 0.0
-      Road to GTM/Calculus/11. Min-Max problem and Higher order derivatives.pdf: 0.0
-      Road to GTM/Calculus/12. Multivarable Vector function.pdf: 0.0
-      Road to GTM/Calculus/13. Vector field and Line integral.pdf: 0.0
-      Road to GTM/Calculus/14. Multiple integral.pdf: 0.0
-      Road to GTM/Calculus/15. Green theorem.pdf: 0.0
-      Road to GTM/Calculus/16. Surface.pdf: 0.0
-      Road to GTM/Calculus/17. Divergence theorem.pdf: 0.0
-      Road to GTM/Calculus/18. Stokes's theorem.pdf: 0.0
-      Road to GTM/Calculus/2. Power series.pdf: 0.0
-      Road to GTM/Calculus/3. Taylor Series.pdf: 59.9
-      Road to GTM/Calculus/4,5 Coordinate space and Vector.pdf: 0.0
-      Road to GTM/Calculus/6. Linear transformation.pdf: 0.0
-      Road to GTM/Calculus/7. Linear operator and Determinant.pdf: 0.0
-      Road to GTM/Calculus/8. Outer product.pdf: 0.0
-      Road to GTM/Calculus/9. Curves.pdf: 0.0
-      Road to GTM/Calculus/Gradient and Jacobian.pdf: 78.2
       Solution/Book Solutions/Hoffman_linear_algebra.pdf: 1810.4
       Solution/Book Solutions/Munkres_Topology.pdf: 2029.5
       Solution/Book Solutions/Real number Sequences Space.pdf: 130.1
