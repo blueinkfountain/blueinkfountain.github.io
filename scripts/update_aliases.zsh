@@ -1,5 +1,5 @@
-# update!  : pull 후 기록창 없이 바로 빌드·커밋·push
-# update!! : 기록창(Daily Record)을 띄운 뒤 빌드·커밋·push
 setopt NO_BANG_HIST
-alias 'update!'='cd /Users/persist/math-blog && DAILY_RECORD_SKIP=1 ./update-notes.sh && git add . && git commit -m "Update notes" && git push'
+# update!  : 태블릿에서 가져오기(연결 안 되면 건너뜀) -> 기록창 없이 커밋/푸시
+alias 'update!'='cd /Users/persist/math-blog && { python3 scripts/rm_pull.py || echo "[tablet pull skipped]"; } && DAILY_RECORD_SKIP=1 ./update-notes.sh && git add . && git commit -m "Update notes" && git push'
+# update!! : 기록창 포함 (가져오기 없음)
 alias 'update!!'='cd /Users/persist/math-blog && ./update-notes.sh && git add . && git commit -m "Update notes" && git push'
