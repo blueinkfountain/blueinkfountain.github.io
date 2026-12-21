@@ -505,6 +505,9 @@ def main() -> int:
                     return 0
                 store.clear_applied_pending()
                 return 0
+            if os.environ.get("DAILY_RECORD_SKIP") == "1":
+                print("Daily Record skipped (DAILY_RECORD_SKIP=1).")
+                return 0
             return run_gui(Path(args.repo))
     except MissingPyQt as exc:
         print(str(exc), file=sys.stderr)
