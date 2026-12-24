@@ -3,8 +3,6 @@ import * as pdfjs from './pdf.min.mjs';
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('./pdf.worker.min.mjs', import.meta.url).href;
 
-const ZOOMS = [1, 1.25, 1.5, 2, 2.5, 3];
-
 async function open(viewer) {
   const holder = viewer.querySelector('.work-pages');
   let pdf;
@@ -36,7 +34,8 @@ async function open(viewer) {
     sheet.drawn = cssWidth;
     sheet.task?.cancel();
     const viewport = sheet.page.getViewport({ scale: cssWidth / sheet.width });
-    const ratio = Math.min(Math.max(window.devicePixelRatio || 1, 2), 3);
+    // 휴대폰에서 손가락으로 확대해도 선명하도록 작은 화면은 더 촘촘하게 그립니다.
+    const ratio = cssWidth < 600 ? 4 : Math.min(Math.max(window.devicePixelRatio || 1, 2), 3);
     const canvas = document.createElement('canvas');
     canvas.width = Math.round(viewport.width * ratio);
     canvas.height = Math.round(viewport.height * ratio);
@@ -71,18 +70,7 @@ async function open(viewer) {
   const redraw = () => { clearTimeout(timer); timer = setTimeout(() => sheets.filter((s) => s.near).forEach(draw), 120); };
   new ResizeObserver(redraw).observe(holder);
 
-  const controls = viewer.querySelector('.work-zoom');
-  let level = 0;
-  controls.hidden = false;
-  controls.addEventListener('click', (event) => {
-    const action = event.target.dataset?.zoom;
-    if (!action) return;
-    level = action === 'fit' ? 0 : Math.max(0, Math.min(ZOOMS.length - 1, level + (action === 'in' ? 1 : -1)));
-    holder.style.setProperty('--zoom', ZOOMS[level]);
-    redraw();
-  });
-
-  // 목차 링크(#page-3)로 바로 들어온 경우
+  // 쪽 번호가 붙은 주소(#page-3)로 바로 들어온 경우
   if (/^#page-\d+$/.test(location.hash)) document.querySelector(location.hash)?.scrollIntoView();
 }
 

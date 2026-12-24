@@ -1,0 +1,12 @@
+---
+layout: work
+title: Basis of a Vector Space
+parent: Works
+subject: Linear Algebra
+topic: Vector Space
+nav_order: 21
+# 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
+pdf: /assets/works/basis-of-a-vector-space.pdf
+updated: 2026-04-12
+pages: 2
+---

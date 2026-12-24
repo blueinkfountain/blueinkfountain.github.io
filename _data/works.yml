@@ -1,4 +1,22 @@
 # scripts/build_works.py가 Works 폴더를 보고 만듭니다. 직접 고치지 마세요.
 - subject: Algebra
   topics:
+  - Field
   - Galois Theory
+  - Group
+- subject: Analysis
+  topics:
+  - Continuous
+  - Real Numbers
+  - Riemann-Integral
+  - Series
+- subject: General Topology
+  topics:
+  - Compactness
+  - Metric Space
+  - Topological Space
+- subject: Linear Algebra
+  topics:
+  - Canonical Form
+  - Inner Product
+  - Vector Space

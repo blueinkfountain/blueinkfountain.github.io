@@ -4,7 +4,7 @@ title: Galois Theory
 parent: Works
 subject: Algebra
 topic: Galois Theory
-nav_order: 1
+nav_order: 2
 # 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
 pdf: /assets/works/galois-theory.pdf
 updated: 2026-12-24

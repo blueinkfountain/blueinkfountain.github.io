@@ -4,6 +4,7 @@ layout: default
 {%- comment -%}
   LaTeX로 작성한 문서 한 편을 보여주는 레이아웃.
   front matter의 pdf / updated / pages / statements / outline 값은 scripts/build_works.py가 PDF에서 읽어 채웁니다.
+  outline(목차)은 화면에 표시하지 않고 사이트 검색에만 씁니다.
   본문(Markdown)은 PDF 위에 소개 글로 표시됩니다. 비워 두어도 됩니다.
 {%- endcomment -%}
 <article class="work">
@@ -19,24 +20,9 @@ layout: default
   {% assign intro = content | strip_html | strip %}
   {% if intro != "" %}<div class="work-intro">{{ content }}</div>{% endif %}
 
-  {% if page.outline.size > 1 %}
-  <nav class="work-outline" aria-label="Contents">
-    <ol>
-      {% for item in page.outline %}
-      <li class="level-{{ item.level }}"><a href="#page-{{ item.page }}">{{ item.title | escape }}</a><span class="work-outline-page">{{ item.page }}</span></li>
-      {% endfor %}
-    </ol>
-  </nav>
-  {% endif %}
-
   {% if page.pdf %}
   <div class="work-viewer" data-pdf="{{ page.pdf | relative_url }}" data-pages="{{ page.pages }}">
     <div class="work-toolbar">
-      <span class="work-zoom" hidden>
-        <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
-        <button type="button" data-zoom="fit">Fit</button>
-        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
-      </span>
       <a href="{{ page.pdf | relative_url }}" target="_blank" rel="noopener">Open PDF</a>
       <a href="{{ page.pdf | relative_url }}" download>Download</a>
     </div>

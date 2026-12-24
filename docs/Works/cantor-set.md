@@ -1,0 +1,16 @@
+---
+layout: work
+title: Cantor Set
+parent: Works
+subject: Analysis
+topic: Real Numbers
+nav_order: 7
+# 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
+pdf: /assets/works/cantor-set.pdf
+updated: 2026-05-17
+pages: 4
+outline:
+  - {title: "Cantor Set", page: 1, level: 1}
+  - {title: "Ternary Expansion", page: 2, level: 1}
+  - {title: "Ternary representation of Cantor Set", page: 4, level: 1}
+---
