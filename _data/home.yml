@@ -19,10 +19,12 @@ reading:
     by: Rudin
   - title: Abstract Algebra
     by: Dummit and Foote
+  - title: Algebra
+    by: Serge Lang
 
 # 현재 관심사
 interests:
-  - title: Differential Equation with Differential Galois Theory
+  - title: Differential Galois Theory
   - title: Inverse Galois Problem
   - title: Measure Theory
 
