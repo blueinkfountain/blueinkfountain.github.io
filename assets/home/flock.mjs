@@ -1,5 +1,6 @@
 // 홈 배경: 화면 뒤에서 Cucker–Smale 무리가 움직이고, 클릭한 쪽으로 잠깐 끌립니다.
-import { createFlock, pullTo, step } from './flock-model.mjs';
+// 뭉친 한가운데를 클릭하면 사방으로 흩어집니다.
+import { click, createFlock, step } from './flock-model.mjs';
 
 const canvas = document.querySelector('.home-flock');
 const ctx = canvas.getContext('2d');
@@ -23,7 +24,7 @@ function resize() {
 }
 
 function draw() {
-  const { n, x, y, vx, vy, width, height, pulls } = flock;
+  const { n, x, y, vx, vy, width, height, pulls, blast } = flock;
   ctx.clearRect(0, 0, width, height);
   ctx.lineCap = 'round';
   ctx.lineWidth = 2;
@@ -37,12 +38,12 @@ function draw() {
   }
   ctx.stroke();
   ctx.lineWidth = 1.5;
-  for (const { x: cx, y: cy, age } of pulls) {
+  for (const { x: cx, y: cy, age, size = 26 } of blast ? [...pulls, { ...blast, size: 220 }] : pulls) {
     const t = age / 0.7;
     if (t >= 1) continue;
     ctx.strokeStyle = `rgba(0, 125, 193, ${0.5 * (1 - t)})`;
     ctx.beginPath();
-    ctx.arc(cx, cy, 4 + 26 * t, 0, 2 * Math.PI);
+    ctx.arc(cx, cy, 4 + size * t, 0, 2 * Math.PI);
     ctx.stroke();
   }
 }
@@ -66,7 +67,7 @@ document.addEventListener('click', (event) => {
   if (still.matches || !flock || event.target.closest('a, button, input, .side-bar, .search')) return;
   if (!window.getSelection().isCollapsed) return; // 글을 드래그해 선택한 경우
   const box = canvas.getBoundingClientRect();
-  pullTo(flock, event.clientX - box.left, event.clientY - box.top);
+  click(flock, event.clientX - box.left, event.clientY - box.top);
 });
 
 new ResizeObserver(resize).observe(canvas);

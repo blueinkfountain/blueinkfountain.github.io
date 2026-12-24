@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createFlock, pullTo, scatter, step } from '../assets/home/flock-model.mjs';
+import { click, createFlock, density, pullTo, step } from '../assets/home/flock-model.mjs';
 
 function seeded(seed) {
   return () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -26,40 +26,57 @@ test('a click pulls particles toward it and then wears off', () => {
   const distance = () => f.x.reduce((s, x, i) => s + Math.hypot(x - 500, f.y[i] - 350), 0) / f.n;
   const before = distance();
   pullTo(f, 500, 350);
-  for (let i = 0; i < 50; i++) step(f, 1 / 60, { period: Infinity });
+  for (let i = 0; i < 50; i++) step(f, 1 / 60);
   assert.ok(distance() < before * 0.75, `${before} -> ${distance()}`);
-  for (let i = 0; i < 900; i++) step(f, 1 / 60, { period: Infinity });
+  for (let i = 0; i < 900; i++) step(f, 1 / 60);
   assert.equal(f.pulls.length, 0);
   const speed = f.vx.reduce((s, v, i) => s + Math.hypot(v, f.vy[i]), 0) / f.n;
   assert.ok(speed > 10 && speed < 60, `${speed}`);
 });
 
-test('the flock scatters in random directions every period and then aligns again', () => {
-  // 가까운 이웃끼리 같은 방향을 보는 정도: 1이면 완전 정렬, 0이면 무작위
-  const order = (f) => {
-    let sum = 0, pairs = 0;
-    for (let i = 0; i < f.n; i++) for (let j = 0; j < i; j++) {
-      if (Math.hypot(f.x[i] - f.x[j], f.y[i] - f.y[j]) > 80) continue;
-      sum += (f.vx[i] * f.vx[j] + f.vy[i] * f.vy[j]) / (Math.hypot(f.vx[i], f.vy[i]) * Math.hypot(f.vx[j], f.vy[j]));
-      pairs++;
-    }
-    return sum / pairs;
-  };
+test('density ratio is about 1 for a uniform crowd and ignores a few stragglers', () => {
+  let mean = 0;
+  for (let k = 0; k < 200; k++) mean += density(createFlock(200, 1000, 1000, seeded(k + 1)), 100, 700) / 200;
+  assert.ok(mean > 0.85 && mean < 1.15, `${mean}`);
+  const f = createFlock(200, 1000, 800, seeded(2)); // 170개는 반지름 60 원판, 30개는 흩어진 채
+  for (let i = 0; i < 170; i++) {
+    const r = 60 * Math.sqrt((i + 0.5) / 170), a = i * 2.4;
+    f.x[i] = 500 + r * Math.cos(a); f.y[i] = 400 + r * Math.sin(a);
+  }
+  assert.ok(density(f, 500, 400) > 50, `${density(f, 500, 400)}`);
+  assert.ok(density(f, 590, 400) < 20, `${density(f, 590, 400)}`);
+});
+
+test('clicking the middle of a gathered flock scatters it wide for about 2.5 seconds', () => {
   const f = createFlock(200, 1200, 800, seeded(5));
-  const seen = [];
-  for (let i = 0; i < 60 * 24; i++) { step(f, 1 / 60); if (i % 30 === 0) seen.push(order(f)); }
-  const calm = order(f);
-  assert.ok(seen[22] > 0.8, `before ${seen[22]}`);
-  assert.ok(seen[25] < 0.35, `scattered ${seen[25]}`);
-  assert.ok(calm > 0.8, `after ${calm}`);
-  scatter(f);
-  assert.equal(f.scatterAge, 0);
+  const near = () => f.x.filter((x, i) => Math.hypot(x - 600, f.y[i] - 400) < 100).length / f.n;
+  click(f, 600, 400);
+  assert.equal(f.blast, null, 'a spread-out flock is pulled, not scattered');
+  for (let i = 0; i < f.n; i++) {          // 반지름 60 안에 뭉친 상태
+    const r = 60 * Math.sqrt((i + 0.5) / f.n), a = i * 2.4;
+    f.x[i] = 600 + r * Math.cos(a); f.y[i] = 400 + r * Math.sin(a);
+  }
+  f.pulls = [];
+  click(f, 1000, 100);
+  assert.equal(f.blast, null, 'a click away from the crowd pulls');
+  f.pulls = [];
+  click(f, 605, 395);
+  assert.ok(f.blast);
+  for (let i = 0; i < 60; i++) step(f, 1 / 60);
+  assert.ok(near() < 0.15, `${near()}`);
+  for (let i = 0; i < 60; i++) step(f, 1 / 60);
+  assert.ok(f.blast, 'still scattering after 2 s');
+  for (let i = 0; i < 60; i++) step(f, 1 / 60);
+  assert.equal(f.blast, null, 'over by 3 s');
+  for (let i = 0; i < 480; i++) step(f, 1 / 60);
+  const speed = f.vx.reduce((s, v, i) => s + Math.hypot(v, f.vy[i]), 0) / f.n;
+  assert.ok(speed < 60, `${speed}`);
 });
 
 test('the system stays finite and on screen under rapid clicks at low frame rate', () => {
   const f = createFlock(200, 375, 700, seeded(11));
   for (let i = 0; i < 600; i++) {
-    if (i % 5 === 0) pullTo(f, (i * 37) % 375, (i * 91) % 700);
+    if (i % 5 === 0) click(f, (i * 37) % 375, (i * 91) % 700);
     step(f, 1 / 30);
   }
   for (let i = 0; i < f.n; i++) assert.ok(f.x[i] >= 0 && f.x[i] <= 375 && f.y[i] >= 0 && f.y[i] <= 700);
