@@ -1,0 +1,44 @@
+# 홈 화면의 내용입니다. 이 파일만 고치면 홈이 바뀝니다.
+# 항목이 없는([]) 구역은 화면에 나오지 않습니다.
+#
+# 항목 쓰는 법: [] 를 지우고 아래처럼 적습니다. title만 필수이고 나머지는 생략할 수 있습니다.
+#   reading:
+#     - title: 논문 제목
+#       by: 저자
+#       when: 2026
+#       url: https://arxiv.org/abs/0000.00000
+#       note: 한 줄 메모. 수식은 $\mathbb{Q}$ 처럼 씁니다.
+# 블로그 안의 문서로 연결할 때는 url을 /docs/Works/... 처럼 적습니다.
+
+intro: >-
+  This blog is a record of my studies in mathematics.
+
+# 지금 읽고 있는 논문
+reading:
+  - title: Real and Complex Analysis, 3rd edition
+    by: Rudin
+  - title: Abstract Algebra
+    by: Dummit and Foote
+
+# 현재 관심사
+interests:
+  - title: Differential Equation with Differential Galois Theory
+  - title: Inverse Galois Problem
+  - title: Measure Theory
+
+# CV: 구역(section)을 원하는 만큼 만들 수 있습니다.
+#   cv:
+#     - section: Education
+#       items:
+#         - title: 학교 이름
+#           when: 2022 – 2027
+#           note: 전공
+cv:
+  - section: Education
+    items:
+      - title: Seoul National University
+        when: Spring 2027 (incoming)
+        note: Integrated M.S./Ph.D. program, Department of Mathematical Sciences
+      - title: University of Seoul
+        when: Entered 2022
+        note: Department of Mathematics

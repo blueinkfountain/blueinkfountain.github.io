@@ -52,6 +52,8 @@ exclude:
   - requirements-gui.txt
   - package.json
   - update-notes.sh
+  - update-works.sh
+  - Works/
   - untexed/
   - daily_record_note
   - .archive

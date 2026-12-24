@@ -126,7 +126,32 @@
     .main { margin-left: var(--nav-width) !important; }
     .side-bar:hover + .main { margin-left: var(--nav-width) !important; }
   }
+
+  /* 7. 좁은 화면(휴대폰): 사이드바를 상단 막대로 접고 메뉴 버튼으로 엽니다. */
+  @media (max-width: 49.99rem) {
+    .side-bar, .side-bar:hover {
+      position: relative !important;
+      width: 100% !important;
+      height: auto !important;
+      box-shadow: none;
+      border-right: 0;
+    }
+    .side-bar > div,
+    .side-bar nav,
+    .side-bar header {
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+    .side-bar .site-button .icon { color: var(--nav-link-color); }
+    .side-bar .site-button:hover { background-image: none; }
+    .side-bar .nav-list-link { white-space: normal !important; }
+    .main {
+      margin-left: 0 !important;
+      width: 100% !important;
+    }
+  }
 </style>
+<link rel="stylesheet" href="{{ '/assets/css/blueink.css' | relative_url }}">
 
 {% raw %}
 <script type="text/javascript" id="MathJax-script" async

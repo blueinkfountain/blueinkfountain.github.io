@@ -1,18 +1,17 @@
 ---
-layout: default
+layout: work
 title: Convexity
 parent: Differentiation
 nav_order: 2
-
+# 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
+pdf: /assets/pdfs/convexity.pdf
+updated: 2026-03-30
+pages: 3
+statements: 6
+outline:
+  - {title: "Convexity", page: 1, level: 1}
+  - {title: "Definition", page: 1, level: 2}
+  - {title: "Properties", page: 2, level: 2}
+  - {title: "f convex iff f' increasing.", page: 2, level: 3}
+  - {title: "Midconvex with continuity gives convexity.", page: 3, level: 3}
 ---
-
-# Convexity
-
-<div style="width: 100%; height: 120vh; min-height: 500px; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
-    <iframe 
-        src="https://docs.google.com/viewer?url=https://blueinkfountain.github.io/assets/pdfs/convexity.pdf&embedded=true" 
-        width="100%" 
-        height="100%" 
-        style="border: none;">
-    </iframe>
-</div>

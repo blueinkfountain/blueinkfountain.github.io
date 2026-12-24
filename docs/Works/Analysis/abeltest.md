@@ -1,18 +1,16 @@
 ---
-layout: default
+layout: work
 title: Abel's Test for Series
 parent: Series
 nav_order: 1
-
+# 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
+pdf: /assets/pdfs/260428_02.pdf
+updated: 2026-05-20
+pages: 2
+statements: 2
+outline:
+  - {title: "Abel's Formular and Abel's Test", page: 1, level: 1}
+  - {title: "Abel's Formular: Summation by Parts", page: 1, level: 2}
+  - {title: "Abel's Lemma / Summation by Parts", page: 1, level: 3}
+  - {title: "Abel's Test", page: 2, level: 2}
 ---
-
-# 
-
-<div style="width: 100%; height: 120vh; min-height: 500px; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
-    <iframe 
-        src="https://docs.google.com/viewer?url=https://blueinkfountain.github.io/assets/pdfs/260428_02.pdf&embedded=true" 
-        width="100%" 
-        height="100%" 
-        style="border: none;">
-    </iframe>
-</div>

@@ -1,18 +1,15 @@
 ---
-layout: default
+layout: work
 title: Talyor Series
 parent: Differentiation
 nav_order: 1
-
+subtitle: Analytic function is determined by its derivatives at one point
+# 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
+pdf: /assets/pdfs/talyorseries.pdf
+updated: 2026-05-20
+pages: 2
+statements: 2
+outline:
+  - {title: "Taylor's Theorem", page: 1, level: 1}
+  - {title: "Another Proof for Taylor's Theorem", page: 2, level: 2}
 ---
-
-# Analytic function is determined by its derivatives at one point
-
-<div style="width: 100%; height: 120vh; min-height: 500px; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
-    <iframe 
-        src="https://docs.google.com/viewer?url=https://blueinkfountain.github.io/assets/pdfs/talyorseries.pdf&embedded=true" 
-        width="100%" 
-        height="100%" 
-        style="border: none;">
-    </iframe>
-</div>

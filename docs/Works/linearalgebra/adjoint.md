@@ -1,16 +1,15 @@
 ---
-layout: default
+layout: work
 title: Adjoint Operator(Conti.)
 parent: Inner Product
 nav_order: 3
+# 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
+pdf: /assets/pdfs/260402_01.pdf
+updated: 2026-04-13
+pages: 3
+statements: 8
+outline:
+  - {title: "Adjoint Operators", page: 1, level: 1}
+  - {title: "Least squares approximation", page: 2, level: 2}
+  - {title: "Generalized Definition of Adjoint map", page: 3, level: 2}
 ---
-
-# (Conti.)
-<div style="width: 100%; height: 120vh; min-height: 500px; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
-    <iframe 
-        src="https://docs.google.com/viewer?url=https://blueinkfountain.github.io/assets/pdfs/260402_01.pdf&embedded=true" 
-        width="100%" 
-        height="100%" 
-        style="border: none;">
-    </iframe>
-</div>

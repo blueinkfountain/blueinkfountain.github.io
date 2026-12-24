@@ -1,16 +1,13 @@
 ---
-layout: default
+layout: work
 title: Minimal polynomial of linear operator
 parent: Diagonalizable
 nav_order: 1
+# 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
+pdf: /assets/pdfs/260618_02.pdf
+updated: 2026-10-11
+pages: 1
+statements: 1
+outline:
+  - {title: "Minimal Polynomial", page: 1, level: 1}
 ---
-
-# 
-<div style="width: 100%; height: 120vh; min-height: 500px; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
-    <iframe 
-        src="https://docs.google.com/viewer?url=https://blueinkfountain.github.io/assets/pdfs/260618_02.pdf&embedded=true" 
-        width="100%" 
-        height="100%" 
-        style="border: none;">
-    </iframe>
-</div>

@@ -1,0 +1,48 @@
+---
+layout: default
+---
+{%- comment -%}
+  LaTeX로 작성한 문서 한 편을 보여주는 레이아웃.
+  front matter의 pdf / updated / pages / statements / outline 값은 scripts/build_works.py가 PDF에서 읽어 채웁니다.
+  본문(Markdown)은 PDF 위에 소개 글로 표시됩니다. 비워 두어도 됩니다.
+{%- endcomment -%}
+<article class="work">
+  <h1 class="work-title">{{ page.title }}</h1>
+  {% if page.subtitle %}<p class="work-subtitle">{{ page.subtitle }}</p>{% endif %}
+  <p class="work-meta">
+    {%- if page.updated %}<span>Updated {{ page.updated | date: "%-d %B %Y" }}</span>{% endif -%}
+    {%- if page.pages %}<span>{{ page.pages }} page{% if page.pages != 1 %}s{% endif %}</span>{% endif -%}
+    {%- if page.statements %}<span>{{ page.statements }} numbered statement{% if page.statements != 1 %}s{% endif %}</span>{% endif -%}
+    {%- if page.source == "handwritten" %}<span>Handwritten</span>{% endif -%}
+  </p>
+
+  {% assign intro = content | strip_html | strip %}
+  {% if intro != "" %}<div class="work-intro">{{ content }}</div>{% endif %}
+
+  {% if page.outline.size > 1 %}
+  <nav class="work-outline" aria-label="Contents">
+    <ol>
+      {% for item in page.outline %}
+      <li class="level-{{ item.level }}"><a href="#page-{{ item.page }}">{{ item.title | escape }}</a><span class="work-outline-page">{{ item.page }}</span></li>
+      {% endfor %}
+    </ol>
+  </nav>
+  {% endif %}
+
+  {% if page.pdf %}
+  <div class="work-viewer" data-pdf="{{ page.pdf | relative_url }}" data-pages="{{ page.pages }}">
+    <div class="work-toolbar">
+      <span class="work-zoom" hidden>
+        <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+        <button type="button" data-zoom="fit">Fit</button>
+        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      </span>
+      <a href="{{ page.pdf | relative_url }}" target="_blank" rel="noopener">Open PDF</a>
+      <a href="{{ page.pdf | relative_url }}" download>Download</a>
+    </div>
+    <div class="work-pages"><p class="work-status">Loading document…</p></div>
+    <noscript><p>Reading here needs JavaScript. <a href="{{ page.pdf | relative_url }}">Open the PDF</a> instead.</p></noscript>
+  </div>
+  <script type="module" src="{{ '/assets/work-viewer/viewer.mjs' | relative_url }}"></script>
+  {% endif %}
+</article>

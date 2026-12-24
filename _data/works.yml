@@ -1,0 +1,4 @@
+# scripts/build_works.py가 Works 폴더를 보고 만듭니다. 직접 고치지 마세요.
+- subject: Algebra
+  topics:
+  - Galois Theory

@@ -1,18 +1,16 @@
 ---
-layout: default
+layout: work
 title: Banach Fixed Point Theorem
 parent: Differentiation
 nav_order: 3
-
+subtitle: Contractive function has a Unique Fixed Point
+# 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
+pdf: /assets/pdfs/lipschtiz.pdf
+updated: 2026-03-30
+pages: 3
+statements: 7
+outline:
+  - {title: "Lipschitz Condition", page: 1, level: 1}
+  - {title: "Properties", page: 2, level: 2}
+  - {title: "Banach Fixed Point Theorem", page: 3, level: 2}
 ---
-
-# Contractive function has a Unique Fixed Point
-
-<div style="width: 100%; height: 120vh; min-height: 500px; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
-    <iframe 
-        src="https://docs.google.com/viewer?url=https://blueinkfountain.github.io/assets/pdfs/lipschtiz.pdf&embedded=true" 
-        width="100%" 
-        height="100%" 
-        style="border: none;">
-    </iframe>
-</div>

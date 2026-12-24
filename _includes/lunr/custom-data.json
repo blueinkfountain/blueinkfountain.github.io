@@ -1,0 +1,4 @@
+{%- if page.layout == "work" -%}
+{%- capture outline -%}{{ page.subtitle }} {% for o in page.outline %}{{ o.title }} . {% endfor %}{%- endcapture -%}
+"outline": {{ outline | strip | jsonify }},
+{%- endif -%}

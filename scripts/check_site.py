@@ -50,8 +50,8 @@ def check_site(root):
             errors.append(f'{label}: unknown parent {parent!r}')
         if parent in titles and not any(p.get('has_children') for p in titles[parent]):
             errors.append(f'{label}: parent {parent!r} is not a navigation group')
-        if data.get('layout') == 'pdf' and not data.get('pdf') and data.get('status') != 'pending':
-            errors.append(f'{label}: pdf layout requires pdf or status: pending')
+        if data.get('layout') in ('pdf', 'work') and not data.get('pdf') and data.get('status') != 'pending':
+            errors.append(f'{label}: pdf or work layout requires pdf or status: pending')
         trail, current = set(), data
         while current.get('parent') in titles:
             name = current['parent']

@@ -1,17 +1,14 @@
 ---
-layout: default
+layout: work
 title: Subspace
 grand_parent: General Topology
 parent: Topological Space
 nav_order: 6
+# 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
+pdf: /assets/pdfs/260525_03.pdf
+updated: 2026-05-26
+pages: 1
+statements: 5
+outline:
+  - {title: "Subspace Topology", page: 1, level: 1}
 ---
-
-# 
-<div style="width: 100%; height: 120vh; min-height: 500px; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
-    <iframe 
-        src="https://docs.google.com/viewer?url=https://blueinkfountain.github.io/assets/pdfs/260525_03.pdf&embedded=true" 
-        width="100%" 
-        height="100%" 
-        style="border: none;">
-    </iframe>
-</div>

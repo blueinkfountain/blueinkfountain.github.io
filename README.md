@@ -63,13 +63,27 @@ Git hook 설치 없이도 위 명령으로 같은 작업을 할 수 있습니다
 최근 3개 스냅샷과 그 직전 비교 기준 1개가 갱신에 필요합니다. 이전 기록은 YAML에 동결됩니다.
 과거 로컬 스냅샷은 자동 삭제하지 않습니다. 삭제하려면 별도 백업과 필요한 비교 날짜를 먼저 확인하세요.
 
-## 블로그 디자인과 문서 구성
+## LaTeX 문서 올리기 (Works)
 
-기존 사이드바·메뉴·PDF 뷰어를 유지합니다. 파일 관리 작업에서는 `_includes/head_custom.html`,
-문서 front matter, 메뉴 노출 여부, PDF 임베드 방식 등을 임의로 변경하지 않습니다.
-기존 문서와 같은 형식으로 새 문서를 작성하고, 디자인 변경은 별도 요청이 있을 때만 합니다.
+1. PDF를 저장소의 `Works` 폴더에 넣고 Finder에서 이름을 `분야/주제/제목.pdf`로 적습니다. 예: `Algebra/Group/Semi-direct_product.pdf`. 하위 폴더는 만들지 않습니다.
+2. `./update-works.sh`를 실행합니다.
+3. 확인한 뒤 커밋하고 push합니다.
 
-`check_site.py`와 `check_build.py`는 기존 미완성 문서·숨겨진 문서의 연결도 보고합니다.
+- 폴더에 있는 그대로 반영합니다. PDF를 덮어쓰면 교체, 이름의 분야나 주제를 바꾸면 이동, 지우면 블로그에서도 삭제됩니다.
+- 이름의 `_`는 공백으로 표시합니다. `1. Linear Algebra`처럼 앞에 번호를 붙이면 그 순서로 정렬하고 번호는 숨깁니다.
+- 주소는 파일 이름으로 정해집니다(`/docs/Works/semi-direct-product.html`). 분야나 주제를 바꿔도 주소는 같고, 제목 부분을 바꾸면 새 문서가 됩니다.
+- `Works/`는 Git에 올라가지 않습니다. PDF만 `assets/works/`로 복사하므로 `.tex` 등을 함께 두어도 공개되지 않습니다.
+- `docs/Works/제목.md`에 직접 쓴 소개 글, `title`, `subtitle`, 고친 목차 제목은 PDF를 교체해도 유지됩니다.
+- 이전 Works 문서는 Works-Old에 임시로 보관합니다. 주소와 PDF 위치(`assets/pdfs/`)는 예전 그대로입니다.
+
+## 홈, 디자인, 문서 구성
+
+- 홈의 소개, 읽는 논문, 관심사, CV: `_data/home.yml`
+- 홈과 Works의 스타일: `assets/css/blueink.css`. 사이드바와 공통 색: `_includes/head_custom.html`
+- 문서 화면: `_layouts/work.html`, PDF 뷰어: `assets/work-viewer/` (pdf.js 6.5.438, Apache 2.0)
+- Handwritten 페이지와 `update-notes.sh`의 주소, 구성, 갱신 방식은 바꾸지 않습니다.
+
+`check_site.py`와 `check_build.py`는 기존 미완성 문서와 숨겨진 문서의 연결도 보고합니다.
 이 진단 때문에 기존 문서나 메뉴를 자동 수정하지 않습니다. CI에서는 해당 진단을 참고용으로 남깁니다.
 
 ## 검사와 미리보기

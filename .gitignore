@@ -45,3 +45,6 @@ vendor/
 
 # Local Mathematics LaTeX authoring workspace
 latex-workspace/
+
+# Works 원본 폴더 (파일 이름이 분야/주제/제목.pdf). 게시본은 assets/works/에 만들어집니다.
+/Works/

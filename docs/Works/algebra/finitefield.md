@@ -1,17 +1,16 @@
 ---
-layout: default
+layout: work
 title: Finite Field
 parent: Field
 nav_order: 5
+# 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
+pdf: /assets/pdfs/260531_01.pdf
+updated: 2026-05-31
+pages: 3
+statements: 7
+outline:
+  - {title: "Preliminaries", page: 1, level: 1}
+  - {title: "The Frobenius Automorphism", page: 2, level: 1}
+  - {title: "Existence of Finite Fields", page: 3, level: 1}
+  - {title: "Existence of $GF(p^n)$", page: 3, level: 2}
 ---
-
-# 
-
-<div style="width: 100%; height: 120vh; min-height: 500px; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
-    <iframe 
-        src="https://docs.google.com/viewer?url=https://blueinkfountain.github.io/assets/pdfs/260531_01.pdf&embedded=true" 
-        width="100%" 
-        height="100%" 
-        style="border: none;">
-    </iframe>
-</div>

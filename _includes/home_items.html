@@ -1,0 +1,12 @@
+<ul class="home-items">
+  {% for item in include.items %}
+  <li class="home-item">
+    <div class="home-item-main">
+      <span class="home-item-title">{% if item.url %}{% assign first = item.url | slice: 0 %}<a href="{% if first == '/' %}{{ item.url | relative_url }}{% else %}{{ item.url }}{% endif %}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</span>
+      {% if item.by %}<span class="home-item-by">{{ item.by }}</span>{% endif %}
+      {% if item.note %}<p>{{ item.note }}</p>{% endif %}
+    </div>
+    {% if item.when %}<span class="home-item-when">{{ item.when }}</span>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
