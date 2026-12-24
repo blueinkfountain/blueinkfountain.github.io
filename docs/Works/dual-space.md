@@ -7,7 +7,7 @@ topic: Vector Space
 nav_order: 23
 # 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
 pdf: /assets/works/dual-space.pdf
-updated: 2026-06-30
+updated: 2026-12-24
 pages: 11
 outline:
   - {title: "Dual Space", page: 2, level: 1}

@@ -7,7 +7,7 @@ topic: Metric Space
 nav_order: 14
 # 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
 pdf: /assets/works/hilbert-space.pdf
-updated: 2026-04-16
+updated: 2026-12-24
 pages: 2
 outline:
   - {title: "Hilbert Space", page: 1, level: 1}

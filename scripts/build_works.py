@@ -76,11 +76,10 @@ def read_pdf(path):
                     spans = [s for s in line['spans'] if s['text'].strip()]
                     if spans and 'bold' in spans[0]['font'].lower() and STATEMENT.match(spans[0]['text']):
                         statements += 1
-        stamp = re.search(r'(\d{4})(\d{2})(\d{2})', doc.metadata.get('creationDate') or '')
         meta = {}
         if 'PDFium' in (doc.metadata.get('producer') or ''):
             meta['source'] = 'handwritten'
-        meta['updated'] = date(*map(int, stamp.groups())) if stamp else date.today()
+        meta['updated'] = date.today()  # 올리거나 교체한 날
         meta['pages'] = doc.page_count
         if statements:
             meta['statements'] = statements

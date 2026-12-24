@@ -1,5 +1,6 @@
 """scripts/build_works.py: 임시 저장소의 Works 폴더로 갱신해 봅니다."""
 from contextlib import redirect_stderr, redirect_stdout
+from datetime import date
 import importlib.util
 from io import StringIO
 from pathlib import Path
@@ -92,12 +93,13 @@ class BuildWorksTests(unittest.TestCase):
         self.run_main()
         page = self.page('orbit')
         page.write_text(page.read_text().replace('title: Orbit', 'title: My orbit\nsubtitle: Mine', 1)
-                        .replace('"Orbits"', '"Orbits of $G$"') + 'My introduction.\n')
+                        .replace('"Orbits"', '"Orbits of $G$"')
+                        .replace(f'updated: {date.today()}', 'updated: 2020-01-01') + 'My introduction.\n')
         self.put('Algebra/Group/Orbit.pdf', ['Actions', 'Stabilizers', 'Orbits'], '20260305')
         self.assertIn('교체', self.run_main()[1])
         data = self.data('orbit')
         self.assertEqual((data['title'], data['subtitle'], data['pages'], str(data['updated'])),
-                         ('My orbit', 'Mine', 3, '2026-03-05'))
+                         ('My orbit', 'Mine', 3, str(date.today())))
         self.assertEqual([o['title'] for o in data['outline']], ['Actions', 'Stabilizers', 'Orbits of $G$'])
         self.assertTrue(page.read_text().endswith('My introduction.\n'))
 
@@ -105,12 +107,14 @@ class BuildWorksTests(unittest.TestCase):
         self.put('Algebra/Group/A.pdf')
         self.put('Algebra/Group/B.pdf')
         self.run_main()
+        self.page('a').write_text(self.page('a').read_text().replace(f'updated: {date.today()}', 'updated: 2020-01-01'))
         (self.root / 'Works/Algebra/Ring').mkdir()
         shutil.move(self.root / 'Works/Algebra/Group/A.pdf', self.root / 'Works/Algebra/Ring/A.pdf')
         (self.root / 'Works/Algebra/Group/B.pdf').unlink()
         code, text = self.run_main()
         self.assertEqual(code, 0, text)
         self.assertEqual(self.data('a')['topic'], 'Ring')
+        self.assertEqual(str(self.data('a')['updated']), '2020-01-01')
         self.assertTrue(self.page('topics/algebra/ring').exists())
         self.assertFalse(self.page('topics/algebra/group').exists())
         self.assertFalse(self.page('b').exists() or (self.root / 'assets/works/b.pdf').exists())

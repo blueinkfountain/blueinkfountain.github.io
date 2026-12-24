@@ -7,7 +7,7 @@ topic: Inner Product
 nav_order: 20
 # 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
 pdf: /assets/works/inner-product-and-norm.pdf
-updated: 2026-03-29
+updated: 2026-12-24
 pages: 4
 outline:
   - {title: "Inner Product Space", page: 1, level: 1}

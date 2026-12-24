@@ -28,6 +28,44 @@ async function open(viewer) {
   }
   holder.replaceChildren(...sheets.map((s) => s.el));
 
+  // PDF 안의 링크(목차, 정리 번호, 외부 주소)를 페이지 위에 겹쳐 놓습니다.
+  async function goTo(dest) {
+    const target = typeof dest === 'string' ? await pdf.getDestination(dest) : dest;
+    if (!Array.isArray(target)) return;
+    const index = typeof target[0] === 'number' ? target[0] : await pdf.getPageIndex(target[0]);
+    const { page, el, width } = sheets[index];
+    const top = { XYZ: target[3], FitH: target[2], FitBH: target[2], FitR: target[5] }[target[1]?.name];
+    const y = typeof top === 'number' ? page.getViewport({ scale: 1 }).convertToViewportPoint(0, top)[1] : 0;
+    history.pushState(null, '', `#page-${index + 1}`);
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + y * (el.clientWidth / width) - 24 });
+  }
+
+  async function links(sheet) {
+    const layer = document.createElement('div');
+    layer.className = 'work-links';
+    const view = sheet.page.getViewport({ scale: 1 });
+    const { width, height } = view;
+    for (const note of await sheet.page.getAnnotations()) {
+      if (note.subtype !== 'Link' || !(note.dest || note.url)) continue;
+      const [ax, ay] = view.convertToViewportPoint(note.rect[0], note.rect[1]);
+      const [bx, by] = view.convertToViewportPoint(note.rect[2], note.rect[3]);
+      const [x1, x2, y1, y2] = [Math.min(ax, bx), Math.max(ax, bx), Math.min(ay, by), Math.max(ay, by)];
+      const a = document.createElement('a');
+      Object.assign(a.style, {
+        left: `${(x1 / width) * 100}%`, top: `${(y1 / height) * 100}%`,
+        width: `${((x2 - x1) / width) * 100}%`, height: `${((y2 - y1) / height) * 100}%`,
+      });
+      if (note.url) Object.assign(a, { href: note.url, target: '_blank', rel: 'noopener' });
+      else {
+        a.href = `#${sheet.el.id}`;
+        a.addEventListener('click', (event) => { event.preventDefault(); goTo(note.dest).catch(console.error); });
+      }
+      a.setAttribute('aria-label', note.overlaidText || note.url || 'Go to section');
+      layer.append(a);
+    }
+    return layer;
+  }
+
   async function draw(sheet) {
     const cssWidth = sheet.el.clientWidth;
     if (!cssWidth || Math.abs(sheet.drawn - cssWidth) < 1) return;
@@ -52,7 +90,9 @@ async function open(viewer) {
     text.style.setProperty('--total-scale-factor', viewport.scale);
     text.style.setProperty('--scale-round-x', '1px');
     text.style.setProperty('--scale-round-y', '1px');
-    sheet.el.replaceChildren(canvas, text);
+    sheet.links ??= await links(sheet).catch(() => document.createElement('div'));
+    if (sheet.task !== task) return;
+    sheet.el.replaceChildren(canvas, text, sheet.links);
     await new pdfjs.TextLayer({ textContentSource: sheet.page.streamTextContent(), container: text, viewport }).render();
   }
 

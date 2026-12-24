@@ -53,6 +53,12 @@
 .work-page::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px var(--rule); pointer-events: none; }
 .work-status { padding: 3rem 1rem; text-align: center; color: var(--quiet); }
 
+/* PDF 안의 링크 */
+.work-links { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.work-links a { position: absolute; pointer-events: auto; border-radius: 2px; text-decoration: none; }
+.work-links a:hover { background: rgba(25, 56, 198, .1); }
+.work-links a:focus-visible { outline: 2px solid var(--link-color); }
+
 /* PDF 글자 선택용 투명 레이어 (pdf.js) */
 .textLayer { position: absolute; inset: 0; overflow: clip; line-height: 1; text-align: initial; text-size-adjust: none; -webkit-text-size-adjust: none; transform-origin: 0 0; --min-font-size: 1; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size)); --min-font-size-inv: calc(1 / var(--min-font-size)); }
 .textLayer span, .textLayer br { position: absolute; color: transparent; white-space: pre; cursor: text; transform-origin: 0 0; }

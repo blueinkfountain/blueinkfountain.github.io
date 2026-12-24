@@ -7,7 +7,7 @@ topic: Metric Space
 nav_order: 13
 # 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
 pdf: /assets/works/banach-fixed-point-theorem.pdf
-updated: 2026-03-30
+updated: 2026-12-24
 pages: 3
 outline:
   - {title: "Lipschitz Condition", page: 1, level: 1}
