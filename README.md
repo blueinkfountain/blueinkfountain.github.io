@@ -82,7 +82,7 @@ Git hook 설치 없이도 위 명령으로 같은 작업을 할 수 있습니다
 
 - 홈의 소개, 읽는 논문, 관심사, CV: `_data/home.yml`
 - 홈과 Works의 스타일: `assets/css/blueink.css`. 사이드바와 공통 색: `_includes/head_custom.html`
-- 홈 배경의 입자(Cucker–Smale 모형): `assets/home/`. 움직임의 세기는 `flock-model.mjs`의 `DEFAULTS`에서 조절합니다.
+- 홈 배경의 입자(Cucker–Smale 모형): `assets/home/`. 움직임의 세기와 산개 주기(`period`)는 `flock-model.mjs`의 `DEFAULTS`에서 조절합니다.
 - 문서 화면: `_layouts/work.html`, PDF 뷰어: `assets/work-viewer/` (pdf.js 6.5.438, Apache 2.0)
 - Handwritten 페이지와 `update-notes.sh`의 주소, 구성, 갱신 방식은 바꾸지 않습니다.
 
