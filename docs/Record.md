@@ -3,6 +3,7 @@ layout: default
 title: Records
 has_children: true
 nav_order: 6
+nav_exclude: true
 ---
 <!-- <style>
   /* 1. 폰트 파일 정의 */

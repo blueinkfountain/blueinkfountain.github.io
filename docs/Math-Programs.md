@@ -3,6 +3,7 @@ layout: default
 title: Math Programs
 has_children: true
 nav_order: 4
+nav_exclude: true
 has_toc: false
 ---
 
