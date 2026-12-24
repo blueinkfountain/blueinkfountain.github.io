@@ -1,5 +1,5 @@
 {%- assign w = include.work -%}
 <li class="work-row">
   <a href="{{ w.url | relative_url }}">{{ w.title }}</a>
-  <span class="work-row-meta">{% if w.source == "handwritten" %}handwritten · {% endif %}{{ w.pages }} p · {{ w.updated | date: "%Y.%m.%d" }}</span>
+  <span class="work-row-meta">{% if w.source == "handwritten" %}handwritten · {% endif %}{{ w.pages }} p · {{ w.created | default: w.updated | date: "%Y.%m.%d" }}</span>
 </li>

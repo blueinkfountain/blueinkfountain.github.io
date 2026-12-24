@@ -7,7 +7,7 @@ topic: Real Numbers
 nav_order: 7
 # 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
 pdf: /assets/works/cantor-set.pdf
-updated: 2026-12-24
+created: 2026-05-03
 pages: 4
 outline:
   - {title: "Cantor Set", page: 1, level: 1}

@@ -7,7 +7,7 @@ topic: Galois Theory
 nav_order: 2
 # 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
 pdf: /assets/works/galois-theory.pdf
-updated: 2026-12-24
+created: 2026-10-20
 pages: 22
 outline:
   - {title: "Introduction", page: 3, level: 1}

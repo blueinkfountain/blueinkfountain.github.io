@@ -7,7 +7,7 @@ topic: Series
 nav_order: 10
 # 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
 pdf: /assets/works/abels-test.pdf
-updated: 2026-12-24
+created: 2026-04-28
 pages: 2
 outline:
   - {title: "Abel's Formular and Abel's Test", page: 1, level: 1}

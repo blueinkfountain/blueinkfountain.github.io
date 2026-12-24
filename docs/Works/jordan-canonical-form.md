@@ -7,7 +7,7 @@ topic: Canonical Form
 nav_order: 18
 # 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
 pdf: /assets/works/jordan-canonical-form.pdf
-updated: 2026-12-24
+created: 2026-04-16
 pages: 5
 outline:
   - {title: "Jordan Canonical Form", page: 1, level: 1}

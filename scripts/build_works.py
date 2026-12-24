@@ -21,7 +21,7 @@ import unicodedata
 import fitz
 import yaml
 
-GENERATED = ('pdf', 'source', 'updated', 'pages', 'statements', 'outline')
+GENERATED = ('pdf', 'source', 'created', 'updated', 'pages', 'statements', 'outline')
 MARK = '# 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)'
 STATEMENT = re.compile(r'\s*(Theorem|Lemma|Definition|Proposition|Corollary)\s+\d+(\.\d+)*')
 
@@ -79,7 +79,9 @@ def read_pdf(path):
         meta = {}
         if 'PDFium' in (doc.metadata.get('producer') or ''):
             meta['source'] = 'handwritten'
-        meta['updated'] = date.today()  # 올리거나 교체한 날
+        # 처음 올릴 때는 PDF가 만들어진 날. 교체할 때는 페이지에 적힌 날짜를 그대로 씁니다.
+        stamp = re.search(r'(\d{4})(\d{2})(\d{2})', doc.metadata.get('creationDate') or '')
+        meta['created'] = date(*map(int, stamp.groups())) if stamp else date.today()
         meta['pages'] = doc.page_count
         if statements:
             meta['statements'] = statements
@@ -251,6 +253,7 @@ def build(root):
         same = old is not None and target.is_file() and target.read_bytes() == item['path'].read_bytes()
         if not same:
             meta = {'pdf': f'/assets/works/{slug}.pdf', **read_pdf(item['path'])}
+            meta['created'] = data.get('created') or meta['created']
             if meta.get('outline') and data.get('outline') and target.is_file():
                 with fitz.open(target) as before:
                     keep_edited_titles(meta['outline'], raw_outline(before), data['outline'])

@@ -7,7 +7,7 @@ topic: Group
 nav_order: 4
 # 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
 pdf: /assets/works/jordan-holder-theorem.pdf
-updated: 2026-12-24
+created: 2026-04-22
 pages: 4
 outline:
   - {title: "Butterfly Lemma", page: 1, level: 1}

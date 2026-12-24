@@ -7,7 +7,7 @@ topic: Real Numbers
 nav_order: 8
 # 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
 pdf: /assets/works/density-of-rationals.pdf
-updated: 2026-12-24
+created: 2026-04-10
 pages: 1
 outline:
   - {title: "Density of Rationals", page: 1, level: 1}

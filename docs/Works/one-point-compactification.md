@@ -7,7 +7,7 @@ topic: Compactness
 nav_order: 12
 # 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
 pdf: /assets/works/one-point-compactification.pdf
-updated: 2026-12-24
+created: 2026-03-31
 pages: 2
 outline:
   - {title: "Locally Compact", page: 1, level: 1}
