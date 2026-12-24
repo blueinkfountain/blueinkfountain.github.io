@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Minimal Polynomial and Diagonalizability
-parent: Works
+parent: Canonical Form​​
 subject: Linear Algebra
 topic: Canonical Form
 nav_order: 19
@@ -11,4 +11,6 @@ updated: 2026-06-15
 pages: 2
 outline:
   - {title: "Minimal Polynomial with Diagonalizable", page: 1, level: 1}
+has_children: false
+grand_parent: Linear Algebra​
 ---

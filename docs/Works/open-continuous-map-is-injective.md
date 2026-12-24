@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Open Continuous Map is Injective
-parent: Works
+parent: Continuous​​
 subject: Analysis
 topic: Continuous
 nav_order: 6
@@ -11,4 +11,6 @@ updated: 2026-05-23
 pages: 2
 outline:
   - {title: "Open Continuous map is Injective", page: 2, level: 1}
+has_children: false
+grand_parent: Analysis​
 ---

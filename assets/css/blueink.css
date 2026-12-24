@@ -2,7 +2,7 @@
 @font-face { font-family: "Blueink Mono"; src: url("../fonts/JetBrainsMono-Medium.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Blueink Mono"; src: url("../fonts/JetBrainsMono-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
-.work, .works-index, .home {
+.work, .works-index, .works-tree, .home {
   --rule: #d5dde8;
   --quiet: #52657c;
   --mono: "Blueink Mono", ui-monospace, Menlo, monospace;
@@ -21,6 +21,22 @@
 .main-content ul.work-rows > li::before { content: none; }
 .work-row { display: flex; align-items: baseline; justify-content: space-between; gap: .25rem 1.25rem; padding: .3rem 0; line-height: 1.5; }
 .work-row-meta { flex: none; font-family: var(--mono); font-size: .75rem; color: var(--quiet); font-variant-numeric: tabular-nums; }
+
+/* ---------- Works: Handwritten 페이지와 같은 모양 ---------- */
+.works-tree { font-family: "Times New Roman", Times, serif; line-height: 1.6; color: #1a1a1a; }
+.works-tree h1 { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.main-content .works-tree .works-subject { margin: 2.8rem 0 .8rem; padding-bottom: .5rem; border-bottom: 1px solid #ddd; font-size: .9rem !important; line-height: 1.6; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6b6b6b !important; }
+.works-folder { margin-bottom: .35rem; border-bottom: 1px solid #eee; }
+.works-folder > summary { display: flex; align-items: baseline; padding: .75rem 0; list-style: none; cursor: pointer; font-size: 1.1rem; font-weight: 600; color: #2c3e50; }
+.works-folder > summary::-webkit-details-marker { display: none; }
+.works-folder > summary::before { content: "\2020"; margin-right: 12px; font-weight: 400; color: #999; }
+.works-folder[open] > summary::before { content: "\2021"; color: #000; }
+.works-folder > summary:focus-visible { outline: 2px solid var(--link-color); outline-offset: 2px; }
+.main-content .works-tree ul.work-rows { padding: 0 0 1rem 1.5rem; }
+.main-content .works-tree ul.work-rows > li { position: relative; padding: .2rem 0 .2rem 1.2rem; }
+.main-content .works-tree ul.work-rows > li::before { content: "\2013"; position: absolute; left: 0; color: #999; }
+.works-tree .work-row a { font-size: 1rem; color: #444; text-decoration: none; }
+.works-tree .work-row a:hover { color: #000; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- 문서 한 편 ---------- */
 .main-content .work-title { margin: 0 0 .5rem; }

@@ -1,0 +1,28 @@
+{%- comment -%}
+  Works 문서를 분야 > 주제 > 문서로 펼쳐 보여줍니다. (Handwritten 페이지와 같은 모양)
+  include.subject, include.topic을 주면 그 분야나 주제만 보여줍니다.
+{%- endcomment -%}
+{%- assign works = site.pages | where_exp: "p", "p.pdf contains '/assets/works/'" | sort: "nav_order" -%}
+<div class="works-tree">
+  <h1>{{ include.topic | default: include.subject | default: "Works" }}</h1>
+  {% if works.size == 0 %}<p>No documents yet.</p>{% endif %}
+  {% for group in site.data.works %}
+  {% if include.subject == nil or include.subject == group.subject %}
+  {% assign in_subject = works | where: "subject", group.subject %}
+  <section>
+    {% unless include.topic %}{% unless include.subject %}<h2 class="works-subject no_toc">{{ group.subject }}</h2>{% endunless %}{% endunless %}
+    {% for topic in group.topics %}
+    {% if include.topic == nil or include.topic == topic %}
+    {% assign in_topic = in_subject | where: "topic", topic %}
+    <details class="works-folder" open>
+      <summary>{{ topic }}</summary>
+      <ul class="work-rows">
+        {% for w in in_topic %}{% include work_row.html work=w %}{% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% endfor %}
+</div>

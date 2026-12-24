@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Inner Product and Norm
-parent: Works
+parent: Inner Product​​
 subject: Linear Algebra
 topic: Inner Product
 nav_order: 20
@@ -12,4 +12,6 @@ pages: 4
 outline:
   - {title: "Inner Product Space", page: 1, level: 1}
   - {title: "Normed Space", page: 1, level: 1}
+has_children: false
+grand_parent: Linear Algebra​
 ---

@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Cantor Set
-parent: Works
+parent: Real Numbers​​
 subject: Analysis
 topic: Real Numbers
 nav_order: 7
@@ -13,4 +13,6 @@ outline:
   - {title: "Cantor Set", page: 1, level: 1}
   - {title: "Ternary Expansion", page: 2, level: 1}
   - {title: "Ternary representation of Cantor Set", page: 4, level: 1}
+has_children: false
+grand_parent: Analysis​
 ---

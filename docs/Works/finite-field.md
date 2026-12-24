@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Finite Field
-parent: Works
+parent: Field​​
 subject: Algebra
 topic: Field
 nav_order: 1
@@ -14,4 +14,6 @@ outline:
   - {title: "The Frobenius Automorphism", page: 2, level: 1}
   - {title: "Existence of Finite Fields", page: 3, level: 1}
   - {title: "Existence of GF(pn)", page: 3, level: 2}
+has_children: false
+grand_parent: Algebra​
 ---

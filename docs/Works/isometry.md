@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Isometry
-parent: Works
+parent: Metric Space​​
 subject: General Topology
 topic: Metric Space
 nav_order: 15
@@ -11,4 +11,6 @@ updated: 2026-07-05
 pages: 1
 outline:
   - {title: "Isometry", page: 1, level: 1}
+has_children: false
+grand_parent: General Topology​
 ---

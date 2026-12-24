@@ -74,6 +74,7 @@ Git hook 설치 없이도 위 명령으로 같은 작업을 할 수 있습니다
 - 주소는 파일 이름으로 정해집니다(`/docs/Works/semi-direct-product.html`). 분야나 주제를 바꿔도 주소는 같고, 제목 부분을 바꾸면 새 문서가 됩니다.
 - `Works/`는 Git에 올라가지 않습니다. PDF만 `assets/works/`로 복사하므로 `.tex` 등을 함께 두어도 공개되지 않습니다.
 - `docs/Works/제목.md`에 직접 쓴 소개 글, `title`, `subtitle`, 고친 목차 제목(검색에만 쓰임)은 PDF를 교체해도 유지됩니다.
+- 사이드바의 분야와 주제 메뉴(`docs/Works/topics/`)와 `_data/works.yml`은 자동으로 만들어지므로 직접 고치지 않습니다.
 - 이전 Works 문서는 Works-Old에 임시로 보관합니다. 주소와 PDF 위치(`assets/pdfs/`)는 예전 그대로입니다.
 
 ## 홈, 디자인, 문서 구성

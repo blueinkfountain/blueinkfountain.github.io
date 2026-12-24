@@ -178,6 +178,40 @@ def scan(folder):
     return items, sorted(skipped)
 
 
+# 사이드바 테마는 제목으로 부모를 찾습니다. 분야 "Algebra"와 주제 "Compactness"가 같은 이름의 문서나
+# Works-Old 메뉴와 섞이지 않도록, 분야와 주제 페이지의 제목 끝에 보이지 않는 문자(U+200B)를 붙입니다.
+def subject_title(subject):
+    return subject + '\u200b'
+
+
+def topic_title(topic):
+    return topic + '\u200b\u200b'
+
+
+def topic_pages(docs, groups):
+    """{경로: 내용}: 사이드바의 분야와 주제 메뉴가 되는 페이지."""
+    pages = {}
+
+    def put(path, name, head):
+        if not all(path.relative_to(docs / 'topics').with_suffix('').parts) or path.stem in ('', '.md'):
+            raise WorkError(f'분야와 주제 이름에는 영문이나 숫자가 필요합니다: {name}')
+        if path in pages:
+            raise WorkError(f'주소가 같아지는 분야나 주제가 있습니다. 이름을 바꿔 주세요: {name}')
+        pages[path] = (f'---\n# scripts/build_works.py가 만듭니다. 직접 고치지 마세요.\nlayout: default\n{dump(head)}\n'
+                       'has_children: true\nhas_toc: false\nsearch_exclude: true\n---\n'
+                       '{% include work_tree.html subject=page.subject topic=page.topic %}\n')
+
+    for number, group in enumerate(groups, 1):
+        subject = group['subject']
+        put(docs / 'topics' / f'{slugify(subject)}.md', subject,
+            {'title': subject_title(subject), 'parent': 'Works', 'nav_order': number, 'subject': subject})
+        for order, topic in enumerate(group['topics'], 1):
+            put(docs / 'topics' / slugify(subject) / f'{slugify(topic)}.md', f'{subject}/{topic}',
+                {'title': topic_title(topic), 'parent': subject_title(subject), 'grand_parent': 'Works',
+                 'nav_order': order, 'subject': subject, 'topic': topic})
+    return pages
+
+
 def set_line(head, key, value):
     line = dump({key: value})
     if re.search(rf'^{key}:', head, re.M):
@@ -189,7 +223,7 @@ def build(root):
     """(바뀐 내용 목록, 바뀐 경로, 건너뛴 PDF). 모든 PDF를 먼저 읽은 뒤에만 파일을 씁니다."""
     folder, docs, pdfs = root / 'Works', root / 'docs/Works', root / 'assets/works'
     published = {p.stem: p for p, d in load_pages(root).items()
-                 if p.parent == docs and d.get('layout') == 'work' and d.get('parent') == 'Works'}
+                 if p.parent == docs and d.get('layout') == 'work'}
     items, skipped = scan(folder) if folder.is_dir() else ([], [])
     if not items:
         if published:
@@ -206,12 +240,14 @@ def build(root):
             clash = [p for p in docs.glob('*') if p.is_file() and p.stem.lower() == slug]
             if clash:
                 raise WorkError(f'{clash[0].relative_to(root)} 와 주소가 겹칩니다. 파일 이름을 바꿔 주세요: {shown(folder, item["path"])}')
-            head, body = '\n'.join(['layout: work', dump({'title': item['title']}), 'parent: Works']), ''
+            head, body = '\n'.join(['layout: work', dump({'title': item['title']}), 'has_children: false']), ''
         else:
             head, body = split_page(old)
         data = yaml.safe_load(head)
         moved = old is not None and (data.get('subject'), data.get('topic')) != (item['subject'], item['topic'])
-        for key, value in (('subject', item['subject']), ('topic', item['topic']), ('nav_order', order)):
+        for key, value in (('has_children', False), ('parent', topic_title(item['topic'])),
+                           ('grand_parent', subject_title(item['subject'])),
+                           ('subject', item['subject']), ('topic', item['topic']), ('nav_order', order)):
             head = set_line(head, key, value)
         same = old is not None and target.is_file() and target.read_bytes() == item['path'].read_bytes()
         if not same:
@@ -238,7 +274,9 @@ def build(root):
     if not order_file.is_file() or order_file.read_text(encoding='utf-8') != listing:
         writes[order_file] = listing
 
-    removed = []
+    menu = topic_pages(docs, groups)
+    writes.update({p: text for p, text in menu.items() if not p.is_file() or p.read_text(encoding='utf-8') != text})
+    removed = [p for p in sorted((docs / 'topics').rglob('*.md')) if p not in menu]
     for slug in sorted(set(published) - {i['slug'] for i in items}):
         removed += [p for p in (published[slug], pdfs / f'{slug}.pdf') if p.is_file()]
         log.append(('삭제', slug))
@@ -247,6 +285,7 @@ def build(root):
     for target, source in copies.items():
         shutil.copyfile(source, target)
     for path, text in writes.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding='utf-8')
     for path in removed:
         path.unlink()

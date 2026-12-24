@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Abel's Test
-parent: Works
+parent: Series​​
 subject: Analysis
 topic: Series
 nav_order: 10
@@ -14,4 +14,6 @@ outline:
   - {title: "Abel's Formular: Summation by Parts", page: 1, level: 2}
   - {title: "Abel's Lemma / Summation by Parts", page: 1, level: 3}
   - {title: "Abel's Test", page: 2, level: 2}
+has_children: false
+grand_parent: Analysis​
 ---

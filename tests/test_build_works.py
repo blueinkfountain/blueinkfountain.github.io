@@ -69,8 +69,11 @@ class BuildWorksTests(unittest.TestCase):
         code, text = self.run_main()
         self.assertEqual(code, 0, text)
         page = self.data('semi-direct-product')
-        self.assertEqual([page[k] for k in ('title', 'parent', 'subject', 'topic', 'pages', 'statements')],
-                         ['Semi-direct product', 'Works', 'Algebra', 'Group', 2, 2])
+        self.assertEqual([page[k] for k in ('title', 'subject', 'topic', 'pages', 'statements')],
+                         ['Semi-direct product', 'Algebra', 'Group', 2, 2])
+        topic, subject = self.data('topics/algebra/group'), self.data('topics/algebra')
+        self.assertEqual([page['parent'], page['grand_parent']], [topic['title'], topic['parent']])
+        self.assertEqual([topic['parent'], topic['grand_parent'], subject['parent']], [subject['title'], 'Works', 'Works'])
         self.assertTrue((self.root / page['pdf'].lstrip('/')).is_file())
         self.assertEqual(self.groups(), [{'subject': 'Topology', 'topics': ['Compactness']},
                                          {'subject': 'Analysis', 'topics': ['Measure Theory']},
@@ -108,8 +111,18 @@ class BuildWorksTests(unittest.TestCase):
         code, text = self.run_main()
         self.assertEqual(code, 0, text)
         self.assertEqual(self.data('a')['topic'], 'Ring')
+        self.assertTrue(self.page('topics/algebra/ring').exists())
+        self.assertFalse(self.page('topics/algebra/group').exists())
         self.assertFalse(self.page('b').exists() or (self.root / 'assets/works/b.pdf').exists())
         self.assertTrue((self.root / 'docs/Works/Scalar-ODE.html').exists())
+
+    def test_menu_titles_never_repeat_along_a_branch(self):
+        self.put('Topology:Compactness:Compactness.pdf')
+        self.put('Topology:Topology:Topology.pdf')
+        self.assertEqual(self.run_main()[0], 0)
+        for doc, topic in (('compactness', 'topics/topology/compactness'), ('topology', 'topics/topology/topology')):
+            titles = [self.data(p)['title'] for p in (doc, topic, 'topics/topology')]
+            self.assertEqual(len(set(titles)), 3, titles)
 
     def test_missing_folder_does_not_delete_everything(self):
         self.put('Algebra/Group/A.pdf')

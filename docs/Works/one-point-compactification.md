@@ -1,7 +1,7 @@
 ---
 layout: work
 title: One-Point Compactification
-parent: Works
+parent: Compactness​​
 subject: General Topology
 topic: Compactness
 nav_order: 12
@@ -13,4 +13,6 @@ outline:
   - {title: "Locally Compact", page: 1, level: 1}
   - {title: "One-point Compactification", page: 1, level: 1}
   - {title: "Stereographic projection", page: 2, level: 1}
+has_children: false
+grand_parent: General Topology​
 ---

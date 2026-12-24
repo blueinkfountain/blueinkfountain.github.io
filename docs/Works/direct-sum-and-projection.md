@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Direct Sum and Projection
-parent: Works
+parent: Vector Space​​
 subject: Linear Algebra
 topic: Vector Space
 nav_order: 22
@@ -11,4 +11,6 @@ updated: 2026-05-01
 pages: 1
 outline:
   - {title: "Direct Sum of Vector Space", page: 1, level: 1}
+has_children: false
+grand_parent: Linear Algebra​
 ---

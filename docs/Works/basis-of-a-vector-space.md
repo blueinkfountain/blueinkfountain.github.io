@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Basis of a Vector Space
-parent: Works
+parent: Vector Space​​
 subject: Linear Algebra
 topic: Vector Space
 nav_order: 21
@@ -9,4 +9,6 @@ nav_order: 21
 pdf: /assets/works/basis-of-a-vector-space.pdf
 updated: 2026-04-12
 pages: 2
+has_children: false
+grand_parent: Linear Algebra​
 ---

@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Density of Rationals
-parent: Works
+parent: Real Numbers​​
 subject: Analysis
 topic: Real Numbers
 nav_order: 8
@@ -12,4 +12,6 @@ pages: 1
 outline:
   - {title: "Density of Rationals", page: 1, level: 1}
   - {title: "Dirichlet function", page: 1, level: 1}
+has_children: false
+grand_parent: Analysis​
 ---

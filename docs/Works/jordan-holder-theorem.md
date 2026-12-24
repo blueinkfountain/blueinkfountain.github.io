@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Jordan-Hölder Theorem
-parent: Works
+parent: Group​​
 subject: Algebra
 topic: Group
 nav_order: 4
@@ -15,4 +15,6 @@ outline:
   - {title: "Subnormal Series of Group", page: 2, level: 1}
   - {title: "Schreier Refinement Theorem", page: 2, level: 1}
   - {title: "Jordan-Hölder Theorem", page: 3, level: 1}
+has_children: false
+grand_parent: Algebra​
 ---

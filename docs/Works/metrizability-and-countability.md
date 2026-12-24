@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Metrizability and Countability
-parent: Works
+parent: Topological Space​​
 subject: General Topology
 topic: Topological Space
 nav_order: 16
@@ -11,4 +11,6 @@ updated: 2026-04-15
 pages: 2
 outline:
   - {title: "Metrizable Theorem Diagram", page: 1, level: 1}
+has_children: false
+grand_parent: General Topology​
 ---

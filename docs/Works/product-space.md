@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Product Space
-parent: Works
+parent: Topological Space​​
 subject: General Topology
 topic: Topological Space
 nav_order: 17
@@ -11,4 +11,6 @@ updated: 2026-05-26
 pages: 1
 outline:
   - {title: "Product Space", page: 1, level: 1}
+has_children: false
+grand_parent: General Topology​
 ---

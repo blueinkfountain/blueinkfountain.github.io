@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Dual Space
-parent: Works
+parent: Vector Space​​
 subject: Linear Algebra
 topic: Vector Space
 nav_order: 23
@@ -19,4 +19,6 @@ outline:
   - {title: "Transpose and Annihilators", page: 9, level: 1}
   - {title: "System of Linear Equations in the View of Linear functionals", page: 10, level: 1}
   - {title: "Inner Product Space and Linear functional", page: 11, level: 1}
+has_children: false
+grand_parent: Linear Algebra​
 ---

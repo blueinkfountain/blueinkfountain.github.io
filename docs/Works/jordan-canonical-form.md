@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Jordan Canonical Form
-parent: Works
+parent: Canonical Form​​
 subject: Linear Algebra
 topic: Canonical Form
 nav_order: 18
@@ -15,4 +15,6 @@ outline:
   - {title: "Cycle of generalized eigenvector", page: 2, level: 2}
   - {title: "Direct Sum of Generalized Eigenspaces", page: 3, level: 2}
   - {title: "The Existence of Jordan-Canonical Form", page: 4, level: 2}
+has_children: false
+grand_parent: Linear Algebra​
 ---

@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Galois Theory
-parent: Works
+parent: Galois Theory​​
 subject: Algebra
 topic: Galois Theory
 nav_order: 2
@@ -29,4 +29,6 @@ outline:
   - {title: "Summary", page: 16, level: 2}
   - {title: "Normal Basis Theorem", page: 17, level: 1}
   - {title: "Radical extension", page: 22, level: 1}
+has_children: false
+grand_parent: Algebra​
 ---

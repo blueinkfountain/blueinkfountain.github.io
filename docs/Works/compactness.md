@@ -1,7 +1,7 @@
 ---
 layout: work
 title: Compactness
-parent: Works
+parent: Compactness​​
 subject: General Topology
 topic: Compactness
 nav_order: 11
@@ -11,4 +11,6 @@ updated: 2026-06-03
 pages: 4
 outline:
   - {title: "Copmactness", page: 1, level: 1}
+has_children: false
+grand_parent: General Topology​
 ---
