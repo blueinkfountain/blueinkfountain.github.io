@@ -1,8 +1,13 @@
 {%- comment -%}
   Works 문서를 분야 > 주제 > 문서로 펼쳐 보여줍니다. (Handwritten 페이지와 같은 모양)
   include.subject, include.topic을 주면 그 분야나 주제만 보여줍니다.
+  include.sphere를 주면 뒤에 구면 Cucker–Smale 배경을 넣습니다.
 {%- endcomment -%}
 {%- assign works = site.pages | where_exp: "p", "p.pdf contains '/assets/works/'" | sort: "nav_order" -%}
+{% if include.sphere %}
+<canvas class="works-sphere" aria-hidden="true"></canvas>
+<script type="module" src="{{ '/assets/sphere/sphere.mjs' | relative_url }}"></script>
+{% endif %}
 <div class="works-tree">
   <h1>{{ include.topic | default: include.subject | default: "Works" }}</h1>
   {% if works.size == 0 %}<p>No documents yet.</p>{% endif %}
@@ -25,4 +30,7 @@
   </section>
   {% endif %}
   {% endfor %}
+  {% if include.sphere %}
+  <p class="works-credit">Background: Cucker–Smale flocking on a sphere, adapted from <a href="https://arxiv.org/abs/2010.10693">Choi, Kwon and Seo (2020)</a>.</p>
+  {% endif %}
 </div>
