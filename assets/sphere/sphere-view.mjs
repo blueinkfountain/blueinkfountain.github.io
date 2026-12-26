@@ -1,5 +1,5 @@
-// 고정된 구 위에서 Cucker–Smale 무리가 움직입니다. (docs/Mirror.md)
-//   본문 배경: 화면보다 큰 구의 가운데를 비춥니다.    왼쪽 탭 아래: 전체가 보이는 작은 구. 둘은 서로 독립입니다.
+// 고정된 구 위에서 움직이는 Cucker–Smale 무리를 캔버스에 그립니다.
+//   works-sphere.mjs: Works 첫 화면의 배경 (화면보다 큰 구)    side-sphere.mjs: 모든 페이지의 왼쪽 탭 (작은 구)
 // 좌표는 오른쪽 x, 위 y, 보는 사람 쪽 z이고 구의 반지름이 1입니다.
 // 카메라는 (0, 0, EYE)에서 중심을 봅니다. 투시도법이라 가까운 앞면은 크고 먼 뒷면은 작게 보입니다.
 import { click, createFlock, step } from './sphere-model.mjs';
@@ -10,24 +10,11 @@ const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 // ink: 색(RGB), alpha: 확대율에 따른 진하기, radius: 화면에 보이는 구의 반지름(px)
 // line, tail: 입자의 굵기와 최대 길이(px), burst: 흩어질 때 번지는 원의 크기(px)
 // options에 없는 값은 sphere-model.mjs의 DEFAULTS를 따릅니다.
-const BIG = {
-  ink: '0, 125, 193', alpha: (scale) => 0.16 + 0.22 * scale,
-  radius: (W, H) => Math.hypot(W, H) / 2 / 0.65,
-  count: (W) => (W < 600 ? 180 : 340), line: 1.7, tail: 20, burst: 220, options: {},
-  accepts: (event) => !event.target.closest('a, button, input, summary, .side-bar, .search'),
-};
-const SMALL = {
-  ink: '255, 255, 255', alpha: (scale) => 0.2 + 0.28 * scale,
-  radius: (W) => W / 2 - 1, outline: 0.45,
-  count: () => 130, line: 1.3, tail: 8, burst: 70,
-  options: { v0: 0.18, relax: 1.2, gap: 0.12, burstSpeed: 2.2 },
-  accepts: (event) => event.target.closest('.side-bar') && !event.target.closest('a, button'),
-};
-
-function show(canvas, look) {
+// flock: 이어서 쓸 무리 (없으면 새로 만듭니다)
+export function show(canvas, look) {
   const ctx = canvas.getContext('2d');
   const INK = look.ink;
-  let flock, last = 0, frame = 0, W = 0, H = 0, R = 1;
+  let flock = look.flock, last = 0, frame = 0, W = 0, H = 0, R = 1;
 
   function resize() {
     const box = canvas.getBoundingClientRect();
@@ -133,25 +120,5 @@ function show(canvas, look) {
   resize();
   start();
   still.addEventListener('change', start);
-  return start;
+  return { start, get flock() { return flock; } };
 }
-
-show(document.querySelector('.works-sphere'), BIG);
-
-// 작은 구는 왼쪽 탭 안으로 옮깁니다. 탭의 실제 폭은 늘 펼친 크기이고 접힐 때는 오른쪽이 가려질 뿐이라, 구는 움직이지 않습니다.
-const small = document.querySelector('.side-sphere');
-const sidebar = document.querySelector('.side-bar'), menu = sidebar.querySelector('.nav-list');
-sidebar.append(small);
-const startSmall = show(small, SMALL);
-
-// 펼친 메뉴가 구까지 내려오면 구를 숨깁니다.
-function makeRoom() {
-  const bottom = menu.getBoundingClientRect().bottom - sidebar.getBoundingClientRect().top + sidebar.scrollTop;
-  const hide = bottom + 10 > window.innerHeight - 315; // 구의 지름 300 + 아래 여백 15
-  if (hide === small.hidden) return;
-  small.hidden = hide;
-  startSmall();
-}
-new ResizeObserver(makeRoom).observe(menu);
-window.addEventListener('resize', makeRoom);
-makeRoom();

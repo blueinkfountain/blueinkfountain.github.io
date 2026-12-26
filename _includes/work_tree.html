@@ -1,13 +1,12 @@
 {%- comment -%}
   Works 문서를 분야 > 주제 > 문서로 펼쳐 보여줍니다. (Handwritten 페이지와 같은 모양)
   include.subject, include.topic을 주면 그 분야나 주제만 보여줍니다.
-  include.sphere를 주면 뒤에 구면 Cucker–Smale 배경을, 왼쪽 탭 아래에 작은 구를 넣습니다.
+  include.sphere를 주면 뒤에 구면 Cucker–Smale 배경을 넣습니다.
 {%- endcomment -%}
 {%- assign works = site.pages | where_exp: "p", "p.pdf contains '/assets/works/'" | sort: "nav_order" -%}
 {% if include.sphere %}
 <canvas class="works-sphere" aria-hidden="true"></canvas>
-<canvas class="side-sphere" aria-hidden="true"></canvas>
-<script type="module" src="{{ '/assets/sphere/sphere.mjs' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/sphere/works-sphere.mjs' | relative_url }}"></script>
 {% endif %}
 <div class="works-tree">
   <h1>{{ include.topic | default: include.subject | default: "Works" }}</h1>
