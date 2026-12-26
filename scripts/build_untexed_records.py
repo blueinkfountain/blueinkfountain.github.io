@@ -42,13 +42,16 @@ GRID_TEMPLATE_PDF = REFERENCE_DIR / "grid_template.pdf"
 # =========================================================
 
 RENDER_SCALE = 2.0
-# The reference PDFs (ink_100 / grid_template) are 445 x 594 pt (reMarkable 2 export).
-# Pages with the same 3:4 shape but another size (Paper Pro export, e.g. 514 x 685 pt)
-# are rendered at a scale that makes them as many pixels wide as a 445 pt page would be,
-# so ink percentages keep the original yardstick. Pages that are 445 pt wide, or are not
-# 3:4 (odd custom pages), keep the plain RENDER_SCALE exactly as before.
-REFERENCE_PAGE_WIDTH = 445.0
-PAGE_RATIO_TOLERANCE = 0.015
+# Every page is rendered at the same physical scale. reMarkable 2 pages are 445 x 594 pt
+# and Paper Pro pages are 514 x 685 pt, but one grid cell is 16.5 pt (5.82 mm) on both,
+# so the same handwriting counts as the same amount of ink on either tablet.
+# 100% is still the ink of ink_100.pdf (one full reMarkable 2 page).
+#
+# Version 1 shrank Paper Pro pages to 445 pt wide, which undercounted them. Records from
+# INK_SCALE_REBUILD_FROM (the first snapshot with such pages) are rebuilt once when the
+# stored YAML still has the older ink scale; earlier Records are not affected.
+INK_SCALE_VERSION = 2
+INK_SCALE_REBUILD_FROM = "261213"
 TEMPLATE_DIFF_THRESHOLD = 20
 MAX_INK_GRAY = 220
 MAX_ALIGNMENT_SHIFT = 3
@@ -192,19 +195,8 @@ def is_note_pdf(date_dir, path):
 # =========================================================
 
 def page_render_scale(page):
-    width = float(page.rect.width)
-    height = float(page.rect.height)
-
-    if width <= 0 or height <= 0:
-        return RENDER_SCALE
-
-    if abs(width - REFERENCE_PAGE_WIDTH) <= 1.0:
-        return RENDER_SCALE
-
-    if abs(width / height - 0.75) > PAGE_RATIO_TOLERANCE:
-        return RENDER_SCALE
-
-    return RENDER_SCALE * REFERENCE_PAGE_WIDTH / width
+    """Same physical scale for every page (see INK_SCALE_VERSION)."""
+    return RENDER_SCALE
 
 
 def render_page_gray(page):
@@ -1546,6 +1538,7 @@ def load_existing_history():
         "dates": dates,
         "records": records,
         "tree_schema_version": TREE_SCHEMA_VERSION,
+        "ink_scale_version": int(loaded.get("ink_scale_version", 1) or 1),
     }
 
 
@@ -1856,9 +1849,29 @@ def build_records():
         key=parse_snapshot_date,
     )
 
+    # One-time wider window after the ink scale changed. Used only when every
+    # needed local snapshot (and its predecessor) still exists.
+    window = ROLLING_SNAPSHOTS
+    stored_ink_scale = existing_data.get("ink_scale_version", 1)
+    if existing_records and stored_ink_scale < INK_SCALE_VERSION:
+        rebuild = [
+            date for date in all_known_dates
+            if parse_snapshot_date(date) >= parse_snapshot_date(INK_SCALE_REBUILD_FROM)
+        ]
+        needed = all_known_dates[-len(rebuild) - 1:] if rebuild else []
+        missing = [date for date in needed if date not in local_dir_by_date]
+        if missing:
+            raise RuntimeError(
+                "The ink scale changed and Records since "
+                f"{INK_SCALE_REBUILD_FROM} must be rebuilt once, but these local "
+                f"snapshots are missing: {', '.join(missing)}"
+            )
+        window = max(ROLLING_SNAPSHOTS, len(rebuild))
+        print(f"Ink scale changed: rebuilding the newest {window} Records once.")
+
     active_date_keys = (
         all_known_dates[
-            -ROLLING_SNAPSHOTS:
+            -window:
         ]
     )
     active_date_set = set(
@@ -1867,11 +1880,11 @@ def build_records():
 
     anchor_date = (
         all_known_dates[
-            -ROLLING_SNAPSHOTS - 1
+            -window - 1
         ]
         if (
             len(all_known_dates)
-            > ROLLING_SNAPSHOTS
+            > window
         )
         else None
     )
@@ -1887,7 +1900,7 @@ def build_records():
     print()
     print(
         f"Rolling window : newest "
-        f"{ROLLING_SNAPSHOTS} snapshots"
+        f"{window} snapshots"
     )
 
     # =====================================================
@@ -2385,6 +2398,8 @@ def build_records():
     data = {
         "tree_schema_version":
             TREE_SCHEMA_VERSION,
+        "ink_scale_version":
+            INK_SCALE_VERSION,
         "latest_date":
             latest_date,
         "dates":

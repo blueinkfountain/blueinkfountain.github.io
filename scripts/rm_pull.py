@@ -16,6 +16,8 @@ already in the staging folder are kept. Documents unchanged since the previous p
 (same id, same modified time, same path) are hard-linked instead of downloaded again.
 Only the tablet folder "1. Math Note" is pulled by default, and its contents land directly in
 the snapshot (Research/, Road to GTM/, Solution/, Undergraduate/ ...), like the old RCU snapshots.
+Snapshots are published on a public site, so any other folder is refused, and nothing is
+published if the staging folder holds a file that is not in the tablet's current list.
 Standard library only.
 """
 import argparse
@@ -37,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT_ROOT = ROOT / "untexed"
 MANIFEST = SNAPSHOT_ROOT / ".rm_manifest.json"
 EXPECTED_RATIO = 3 / 4  # rM2 and Paper Pro screens are both 3:4
-DEFAULT_ROOT = "1. Math Note"  # only this tablet folder is pulled; its contents become the snapshot root
+DEFAULT_ROOT = "1. Math Note"  # the ONLY tablet folder that may be pulled; its contents become the snapshot root
 
 
 def log(*a):
@@ -116,6 +118,26 @@ def pdf_ok(path):
     return True, ""
 
 
+def unexpected_files(stage, allowed):
+    """Files in the staging folder that are not in the tablet's list (Finder's .DS_Store aside)."""
+    allowed = {str(rel) for rel in allowed}
+    return sorted(
+        str(p.relative_to(stage)) for p in stage.rglob("*")
+        if (p.is_symlink() or not p.is_dir()) and p.name != ".DS_Store"
+        and str(p.relative_to(stage)) not in allowed
+    )
+
+
+def stop_if_unexpected(stage, allowed):
+    extra = unexpected_files(stage, allowed)
+    if extra:
+        shown = "\n".join("  - " + name for name in extra[:20])
+        more = f"\n  ... and {len(extra) - 20} more" if len(extra) > 20 else ""
+        sys.exit(f"STOPPED, nothing was published: {len(extra)} file(s) in the staging folder are not in "
+                 f'"{DEFAULT_ROOT}" on the tablet:\n{shown}{more}\n'
+                 f"They are left over from an earlier run. Delete this folder and run again:\n  {stage}")
+
+
 def page_info(path):
     try:
         import fitz  # PyMuPDF, already used by build_untexed_records.py
@@ -145,7 +167,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--host", default="10.11.99.1", help="tablet address (default USB: 10.11.99.1)")
     ap.add_argument("--root", default=DEFAULT_ROOT,
-                    help=f'tablet folder to pull (default "{DEFAULT_ROOT}"); use --root "" for the whole tablet')
+                    help=f'only "{DEFAULT_ROOT}" is accepted; any other folder is refused')
     ap.add_argument("--date", default=datetime.now().strftime("%y%m%d"), help="snapshot folder name")
     ap.add_argument("--list", action="store_true", help="only list the tree")
     ap.add_argument("--limit", type=int, help="only the first N documents (written to a _test folder)")
@@ -158,6 +180,8 @@ def main():
     ap.add_argument("--no-reuse", action="store_true", help="download everything again")
     ap.add_argument("--build", action="store_true", help="run build_untexed_records.py after publishing")
     a = ap.parse_args()
+    if a.root != DEFAULT_ROOT:
+        sys.exit(f'Refused: only the tablet folder "{DEFAULT_ROOT}" may be pulled (got "{a.root}").')
 
     tab = Tablet(a.host, 30)
     try:
@@ -168,14 +192,16 @@ def main():
                  "then check that http://10.11.99.1 opens in a browser.")
 
     log("Reading folder tree ...")
-    start_id = ""
-    if a.root:
-        top = [i for i in tab.listing("") if "fileType" not in i
-               and clean(i.get("VissibleName") or i.get("VisibleName") or "") == clean(a.root)]
-        if not top:
-            names = [i.get("VissibleName") or i.get("VisibleName") for i in tab.listing("") if "fileType" not in i]
-            sys.exit(f'Folder "{a.root}" not found on the tablet. Top-level folders: {names}')
-        start_id = top[0]["ID"]
+    folders = [i for i in tab.listing("") if "fileType" not in i and i.get("Type") != "DocumentType"]
+    names = [i.get("VissibleName") or i.get("VisibleName") or "" for i in folders]
+    top = [i for i, name in zip(folders, names) if name.strip() == DEFAULT_ROOT]
+    if not top:
+        sys.exit(f'Folder "{DEFAULT_ROOT}" not found on the tablet. Top-level folders: {names}')
+    if len(top) > 1:
+        sys.exit(f'Refused: the tablet has {len(top)} folders named "{DEFAULT_ROOT}". Rename one and run again.')
+    start_id = top[0].get("ID")
+    if not start_id:  # an empty id would mean "the whole tablet"
+        sys.exit(f'Refused: the tablet gave no id for "{DEFAULT_ROOT}".')
     docs = list(walk(tab, start_id))
     if a.only:
         docs = [d for d in docs if "/".join(d[0]).startswith(a.only)]
@@ -195,6 +221,7 @@ def main():
     if final.exists() and not a.force:
         sys.exit(f"{final} already exists. Use --force to replace it or --date to pick another name.")
     stage.mkdir(exist_ok=True)
+    stop_if_unexpected(stage, [Path(*parts) for parts, _ in docs])
 
     manifest = {} if a.no_reuse else load_manifest()
     new_manifest = {}
@@ -262,6 +289,8 @@ def main():
             log("  -", f)
         sys.exit(f"Run again to resume (staging kept in {stage}), or use --allow-partial.")
 
+    # Last check before publishing: exactly the documents pulled in this run, nothing else.
+    stop_if_unexpected(stage, [v["path"] for v in new_manifest.values()])
     if final.exists():
         shutil.rmtree(final)
     os.replace(stage, final)
