@@ -15,14 +15,17 @@
   }
 
   /* 2. 사이드바 레이아웃 및 애니메이션 */
+  /* 폭은 항상 펼친 크기로 두고, 평소에는 오른쪽을 잘라 보이지 않게 합니다.
+     폭을 바꾸면 숨은 부분만큼 가로 스크롤이 생겨 메뉴가 왼쪽으로 밀립니다. */
   .side-bar {
-    width: var(--nav-width) !important;
+    width: var(--nav-width-expanded) !important;
+    clip-path: inset(0 calc(var(--nav-width-expanded) - var(--nav-width)) 0 0);
     position: fixed !important;
     left: 0;
     top: 0;
     height: 100vh;
     background-color: var(--sidebar-bg-color) !important;
-    transition: width 0.3s ease-out !important;
+    transition: clip-path 0.3s ease-out !important;
     z-index: 1000;
     overflow-x: hidden !important; 
     display: block !important;
@@ -31,7 +34,7 @@
 
   /* 호버 시 사이드바 확장 및 그림자 */
   .side-bar:hover {
-    width: var(--nav-width-expanded) !important;
+    clip-path: inset(0 -40px 0 0);
     box-shadow: 10px 0 25px rgba(0,0,0,0.1);
   }
 
@@ -48,7 +51,9 @@
   /* 1. 기본 메뉴 링크 스타일: 배경을 투명하게 초기화 */
   .nav-list-link {
     display: block !important;
-    white-space: nowrap !important;
+    white-space: normal !important;   /* 긴 제목은 다음 줄로 */
+    overflow-wrap: anywhere;
+    padding-right: 14px !important;
     color: var(--nav-link-color) !important;
     padding-left: 45px !important;
     transition: background-color 0.2s ease !important;
@@ -130,6 +135,7 @@
   /* 7. 좁은 화면(휴대폰): 사이드바를 상단 막대로 접고 메뉴 버튼으로 엽니다. */
   @media (max-width: 49.99rem) {
     .side-bar, .side-bar:hover {
+      clip-path: none;
       position: relative !important;
       width: 100% !important;
       height: auto !important;
