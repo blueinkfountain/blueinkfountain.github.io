@@ -1,8 +1,9 @@
-// Handwritten 배경: 지금 올라와 있는 노트에서 무작위로 고른 한 쪽이 흐릿하게 스쳐 지나갑니다.
+// Handwritten 배경: 지금 올라와 있는 노트에서 무작위로 고른 한 쪽의 글씨가 흐릿하게 스쳐 지나갑니다.
 // 목록은 이 페이지의 PDF 링크에서 읽으므로, 노트를 새로 올리면 저절로 바뀝니다.
 import * as pdfjs from '../work-viewer/pdf.min.mjs';
 
-const OPACITY = 0.2;      // 진하기 (0~1)
+const INK = [0, 125, 193]; // 글씨 색 (빨강, 초록, 파랑)
+const OPACITY = 0.3;      // 진하기 (0~1)
 const SECONDS = [16, 22]; // 한 장이 화면을 가로지르는 시간
 const PAUSE = 0.8;        // 다음 장이 나오기까지의 사이(초)
 const HEIGHT = 0.82;      // 화면 높이에 대한 종이 크기
@@ -29,12 +30,21 @@ function nextLink() {
   return deck.pop();
 }
 
-// 글씨가 거의 없는 쪽(빈 모눈)인지 봅니다.
-function isBlank(ctx, width, height) {
-  const { data } = ctx.getImageData(0, 0, width, height);
+const PAPER = 185;        // 이보다 밝은 점은 종이와 모눈(회색 192)으로 보고 지웁니다.
+
+// 글씨만 남겨 INK 색으로 바꿉니다. 글씨가 거의 없는 쪽이면 false.
+function keepInk(ctx, width, height) {
+  const image = ctx.getImageData(0, 0, width, height);
+  const { data } = image;
   let dark = 0;
-  for (let i = 0; i < data.length; i += 4) if (data[i] + data[i + 1] + data[i + 2] < 450) dark++;
-  return dark < 0.0008 * width * height;
+  for (let i = 0; i < data.length; i += 4) {
+    const light = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+    if (light < 150) dark++;
+    data[i] = INK[0]; data[i + 1] = INK[1]; data[i + 2] = INK[2];
+    data[i + 3] = light < PAPER ? Math.min(255, ((PAPER - light) / PAPER) * 320) : 0;
+  }
+  ctx.putImageData(image, 0, 0);
+  return dark >= 0.0008 * width * height;
 }
 
 async function drawPage(url) {
@@ -53,9 +63,9 @@ async function drawPage(url) {
     canvas.height = Math.round(viewport.height);
     canvas.style.width = `${canvas.width / ratio}px`;
     canvas.style.height = `${canvas.height / ratio}px`;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
     await page.render({ canvasContext: ctx, viewport }).promise;
-    return isBlank(ctx, canvas.width, canvas.height) ? null : canvas;
+    return keepInk(ctx, canvas.width, canvas.height) ? canvas : null;
   } finally {
     task.destroy();
   }
