@@ -83,7 +83,9 @@ Git hook 설치 없이도 위 명령으로 같은 작업을 할 수 있습니다
 - 홈의 소개, 읽는 논문, 관심사, CV: `_data/home.yml`
 - 홈과 Works의 스타일: `assets/css/blueink.css`. 사이드바와 공통 색: `_includes/head_custom.html`
 - 홈 배경의 입자(Cucker–Smale 모형): `assets/home/`. 움직임과 산개의 세기는 `flock-model.mjs`의 `DEFAULTS`에서 조절합니다.
-- 구면 Cucker–Smale 모형: `assets/sphere/` (arXiv:2010.10693을 바탕으로 화면용 항을 더함). Works 첫 화면의 큰 구는 `works-sphere.mjs`, 모든 페이지의 왼쪽 탭에 있는 작은 구는 `side-sphere.mjs`에서 고칩니다.
+- Works 첫 화면의 배경(구면 Cucker–Smale): `assets/sphere/` (arXiv:2010.10693을 바탕으로 화면용 항을 더함). `works-sphere.mjs`에서 고칩니다.
+- 모든 페이지의 왼쪽 탭에 있는 토러스 위의 Cucker–Smale: `assets/flocking/side-torus.mjs`. 맨 위의 값(색, 속력, 정렬의 세기)을 고칩니다. 척력과 속력 유지 항은 없습니다.
+- 평면, 3차원, 구면, 토러스, 8자 실험: `tools/flocking/` (블로그에는 올라가지 않습니다. 쓰는 법은 그 안의 `README.md`)
 - 문서 화면: `_layouts/work.html`, PDF 뷰어: `assets/work-viewer/` (pdf.js 6.5.438, Apache 2.0)
 - Handwritten 페이지와 `update-notes.sh`의 주소, 구성, 갱신 방식은 바꾸지 않습니다.
 

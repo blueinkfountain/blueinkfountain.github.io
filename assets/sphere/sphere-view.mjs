@@ -1,5 +1,5 @@
 // 고정된 구 위에서 움직이는 Cucker–Smale 무리를 캔버스에 그립니다.
-//   works-sphere.mjs: Works 첫 화면의 배경 (화면보다 큰 구)    side-sphere.mjs: 모든 페이지의 왼쪽 탭 (작은 구)
+//   works-sphere.mjs: Works 첫 화면의 배경 (화면보다 큰 구)
 // 좌표는 오른쪽 x, 위 y, 보는 사람 쪽 z이고 구의 반지름이 1입니다.
 // 카메라는 (0, 0, EYE)에서 중심을 봅니다. 투시도법이라 가까운 앞면은 크고 먼 뒷면은 작게 보입니다.
 import { click, createFlock, step } from './sphere-model.mjs';
