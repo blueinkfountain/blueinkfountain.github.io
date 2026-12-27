@@ -11,7 +11,7 @@ const MODEL = { K: 0.12, rho: 1, beta: 0.25 };        // 정렬의 세기, 소�
 const START = { n: 100, s: 0.3, length: 1.2, offset: 0.05, noise: 0.2 }; // 입자 수, 속력, 퍼진 길이, 흔들림
 const KIND = 'both';                                  // 처음 배치: both(두 적도), outer, inner, random
 const YAW = 0, PITCH = 0.88, EYE = 6;                // 보는 방향(라디안)과 거리
-const CLICK = { pull: 2.4, tau: 0.55, drag: 4, crowd: 8, burst: 0.8, free: 1.5 }; // 끌기와 산개
+const CLICK = { pull: 2.4, tau: 0.55, drag: 4, crowd: 6, share: 0.5, burst: 0.8, apart: 1.5 }; // 끌기와 산개. 절반(share) 이상 뭉친 덩어리만 흩어집니다.
 
 const KEY = 'side-torus:' + JSON.stringify([MODEL, START, KIND]);
 const still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -155,7 +155,7 @@ async function mount() {
   }
 
   function advance(dt) {
-    step(f, dt, surface, hand.blast ? { ...MODEL, K: 0 } : MODEL, (acc) => hand.force(f, acc));
+    step(f, dt, surface, { ...MODEL, apart: hand.apart }, (acc) => hand.force(f, acc));
     hand.advance(dt);
     // 이 모형은 속력을 되살리지 않습니다. 거의 멈춘 채 5초가 지나면 처음 배치로 다시 시작합니다.
     idle = !hand.busy && Math.sqrt(energy(f)) < 0.12 * START.s ? idle + dt : 0;

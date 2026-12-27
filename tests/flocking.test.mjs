@@ -112,7 +112,7 @@ test('클릭: 다섯 공간 모두에서 모이고, 뭉친 뒤 누르면 흩어�
   const { clicker } = await import('../assets/flocking/click.mjs');
   for (const [id, space] of Object.entries(spaces)) {
     const f = start(space, STARTS[id].at(-1)[0], { n: 40 }, seeded(17)), hand = clicker(space), c = [...f.x.slice(0, 3)];
-    const run = (T) => { for (let t = 0; t < T; t += 1 / 60) { step(f, 1 / 60, space, { K: hand.blast ? 0 : 1, rho: 1, beta: 0.25 }, (acc) => hand.force(f, acc)); hand.advance(1 / 60); } };
+    const run = (T) => { for (let t = 0; t < T; t += 1 / 60) { step(f, 1 / 60, space, { K: 1, rho: 1, beta: 0.25, apart: hand.apart }, (acc) => hand.force(f, acc)); hand.advance(1 / 60); } };
     let clicks = 0;
     while (!hand.blast && clicks < 15) { hand.click(f, c); clicks++; if (!hand.blast) run(0.8); }
     assert.ok(hand.blast && clicks >= 2, `${id} ${clicks}`);

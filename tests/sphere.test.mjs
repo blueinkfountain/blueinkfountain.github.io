@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { click, createFlock, density, step } from '../assets/sphere/sphere-model.mjs';
+import { click, clumpAt, createFlock, step } from '../assets/sphere/sphere-model.mjs';
 
 function seeded(seed) {
   return () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -54,10 +54,8 @@ test('particles stay on the sphere with tangent velocities, and the paper energy
   }
 });
 
-test('density is about 1 when uniform; a gathered flock scatters when its centre is clicked', () => {
-  let mean = 0;
-  for (let k = 0; k < 100; k++) mean += density(createFlock(200, seeded(k + 1)), [0, 0, 1]) / 100;
-  assert.ok(Math.abs(mean - 1) < 0.05, `${mean}`);
+test('a uniform crowd has no clump; a gathered flock scatters when clicked, and only the clump does', () => {
+  for (let k = 1; k <= 50; k++) assert.equal(clumpAt(createFlock(200, seeded(k)), [0, 0, 1]), null);
   const f = createFlock(200, seeded(3));
   click(f, [0, 0, 1]);
   assert.equal(f.blast, null);
@@ -67,9 +65,12 @@ test('density is about 1 when uniform; a gathered flock scatters when its centre
     click(f, [0, 0, 1]); clicks++;
   }
   assert.ok(f.blast, `no burst after ${clicks} clicks`);
+  const { who } = f.blast, speed = (i) => Math.hypot(...at(f.v, i));
+  assert.ok(who.reduce((a, b) => a + b) >= 100);
+  for (let i = 0; i < 200; i++) if (!who[i]) assert.ok(speed(i) < 0.42, `${speed(i)}`);
   for (let i = 0; i < 180; i++) step(f, 1 / 60);
   assert.equal(f.blast, null);
-  assert.ok(density(f, [0, 0, 1]) < 3, `${density(f, [0, 0, 1])}`);
+  assert.equal(clumpAt(f, [0, 0, 1]), null);
 });
 
 test('antipodal particles and rapid clicks stay finite', () => {

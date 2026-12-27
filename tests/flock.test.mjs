@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { click, createFlock, density, pullTo, step } from '../assets/home/flock-model.mjs';
+import { click, clumpAt, createFlock, pullTo, step } from '../assets/home/flock-model.mjs';
 
 function seeded(seed) {
   return () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -34,17 +34,38 @@ test('a click pulls particles toward it and then wears off', () => {
   assert.ok(speed > 10 && speed < 60, `${speed}`);
 });
 
-test('density ratio is about 1 for a uniform crowd and ignores a few stragglers', () => {
-  let mean = 0;
-  for (let k = 0; k < 200; k++) mean += density(createFlock(200, 1000, 1000, seeded(k + 1)), 100, 700) / 200;
-  assert.ok(mean > 0.85 && mean < 1.15, `${mean}`);
-  const f = createFlock(200, 1000, 800, seeded(2)); // 170개는 반지름 60 원판, 30개는 흩어진 채
-  for (let i = 0; i < 170; i++) {
-    const r = 60 * Math.sqrt((i + 0.5) / 170), a = i * 2.4;
-    f.x[i] = 500 + r * Math.cos(a); f.y[i] = 400 + r * Math.sin(a);
+// 앞의 m개는 (cx, cy)를 중심으로 한 원판에, 나머지는 (850, 450)에 따로 모아 둡니다.
+function two(m, seed = 2) {
+  const f = createFlock(200, 1200, 900, seeded(seed));
+  for (let i = 0; i < 200; i++) {
+    const big = i < m, k = big ? i : i - m, of = big ? m : 200 - m, r = 7 * Math.sqrt(k + 0.5), a = k * 2.4;
+    f.x[i] = (big ? 300 : 850) + r * Math.cos(a); f.y[i] = 450 + r * Math.sin(a);
+    f.vx[i] = 0; f.vy[i] = 34;
+    assert.ok(r < 7 * Math.sqrt(of));
   }
-  assert.ok(density(f, 500, 400) > 50, `${density(f, 500, 400)}`);
-  assert.ok(density(f, 590, 400) < 20, `${density(f, 590, 400)}`);
+  return f;
+}
+
+test('a uniform crowd has no clump, and a clump needs half of all particles', () => {
+  for (let k = 1; k <= 50; k++) assert.equal(clumpAt(createFlock(200, 1000, 1000, seeded(k)), 100, 700), null);
+  assert.equal(clumpAt(two(96), 300, 450), null);
+  assert.equal(clumpAt(two(104), 300, 450).reduce((a, b) => a + b), 104);
+  assert.equal(clumpAt(two(104), 850, 450), null, 'the smaller group is not a clump');
+  assert.equal(clumpAt(two(104), 580, 100), null, 'nothing is there');
+});
+
+test('only the clicked clump scatters and nothing interacts with it for 1.5 seconds', () => {
+  const f = two(120); // 비교: 나머지 80개만 있을 때와 똑같이 움직이는가
+  const alone = createFlock(80, 1200, 900, seeded(2));
+  for (const key of ['x', 'y', 'vx', 'vy']) alone[key].set(two(120)[key].subarray(120));
+  click(f, 300, 450);
+  assert.ok(f.blast);
+  for (let i = 0; i < 120; i++) assert.ok(Math.hypot(f.vx[i], f.vy[i]) > 200);
+  for (let i = 120; i < 200; i++) assert.deepEqual([f.vx[i], f.vy[i]], [0, 34]);
+  while (f.blast.age < 1.5) { step(f, 1 / 60); step(alone, 1 / 60); }
+  for (let i = 0; i < 80; i++) assert.ok(Math.hypot(f.x[120 + i] - alone.x[i], f.y[120 + i] - alone.y[i]) < 1e-6);
+  step(f, 1 / 60); step(alone, 1 / 60); step(f, 1 / 60); step(alone, 1 / 60);
+  assert.ok(alone.vx.some((v, i) => Math.abs(v - f.vx[120 + i]) > 1e-6), 'interaction returns');
 });
 
 test('clicking the middle of a gathered flock scatters it wide for about 2.5 seconds', () => {

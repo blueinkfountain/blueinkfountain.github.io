@@ -29,13 +29,15 @@ export const speed = (f) => Math.sqrt(energy(f));
 const o = { d: 0, g: 0, p: new Float64Array(3), q: new Float64Array(3) };
 
 // push(acc)를 주면 정렬 말고 다른 힘을 더할 수 있습니다. (블로그의 클릭)
+// options.apart: 1로 표시된 입자는 누구와도 상호작용하지 않습니다. (클릭으로 흩어지는 동안)
 export function step(f, dt, space, options = DEFAULTS, push) {
-  const { K, rho, beta } = options, { n, x, v } = f, acc = new Float64Array(3 * n);
+  const { K, rho, beta, apart } = options, { n, x, v } = f, acc = new Float64Array(3 * n);
   let agree = 0, total = 0;
   if (K > 0) {
     space.prepare(f);
     for (let i = 0; i < n; i++) {
       for (let j = i + 1; j < n; j++) {
+        if (apart && (apart[i] || apart[j])) continue;
         space.pair(f, i, j, o); // o.p = g P v_j (x_i에서), o.q = g P v_i (x_j에서)
         if (o.g < 1e-6) continue;
         const w = (K / n) * (1 + (o.d * o.d) / (rho * rho)) ** -beta, a = 3 * i, b = 3 * j;

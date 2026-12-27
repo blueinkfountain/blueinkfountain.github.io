@@ -321,7 +321,7 @@ function tick(now) {
   if (playing && f && now - last > 12) {
     const p = setup[id], limit = performance.now() + 24;
     for (let k = 0; k < p.rate && performance.now() < limit; k++) {
-      step(f, DT, space, { K: hand.blast ? 0 : p.K, rho: 1, beta: p.beta }, (acc) => hand.force(f, acc));
+      step(f, DT, space, { K: p.K, rho: 1, beta: p.beta, apart: hand.apart }, (acc) => hand.force(f, acc));
       hand.advance(DT);
       track.t.push(f.t); track.s.push(Math.sqrt(energy(f)) / first); track.a.push(f.align);
       note();

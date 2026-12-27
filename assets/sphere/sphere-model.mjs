@@ -12,14 +12,17 @@
 // 이므로 ψR에서 대척점의 특이점 1/(1 + c)이 약분됩니다.
 //
 // 논문에 없는 항 (화면용): (1) 속력을 v0 근처로 유지  (2) 아주 가까울 때의 밀어냄
-// (3) 클릭한 곳으로 끄는 힘과 그동안의 저항, 뭉친 한가운데를 클릭했을 때의 산개.
+// (3) 클릭한 곳으로 끄는 힘과 그동안의 저항, 전체의 절반 이상이 뭉친 덩어리를
+// 클릭했을 때의 산개. 그 덩어리만 흩어지고, 처음 apart초 동안은 누구와도 상호작용하지 않습니다.
 // 결합력 σ는 0이 기본값입니다. 크게 하면 한곳에 모여 화면이 비어 버립니다.
+import { clump, CLUMP } from '../flocking/clump.mjs';
+
 export const DEFAULTS = {
   K: 48, rho: 0.3, beta: 1.6, sigma: 0,
   v0: 0.045, relax: 0.6,
   gap: 0.07, push: 0.25,
   pull: 8, tau: 0.55, reach: 4, drag: 4,
-  crowd: 15, burst: 2.5, burstSpeed: 1.7, turn: 2,
+  ...CLUMP, apart: 1.5, burst: 2.5, burstSpeed: 1.7, turn: 2,
 };
 
 const dot = (a, i, b, j) => a[i] * b[j] + a[i + 1] * b[j + 1] + a[i + 2] * b[j + 2];
@@ -46,28 +49,27 @@ function head(f, i, speed) {
 
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
-// c를 중심으로 입자의 80%를 담는 구면 원판의 밀도가 평균의 몇 배인가. 균일하면 약 1.
-// 각반지름 α인 원판은 구면의 (1 − cos α)/2를 차지합니다.
-export function density(f, c, share = 0.8) {
-  const d = new Float64Array(f.n);
-  for (let i = 0; i < f.n; i++) d[i] = 1 - dot(f.x, 3 * i, c, 0);
-  d.sort();
-  return share / (Math.max(d[Math.ceil(share * f.n) - 1], 1e-9) / 2);
-}
-
-export function scatter(f, c, options = {}) {
+// who: 흩어질 입자 (1로 표시)
+export function scatter(f, c, who, options = {}) {
   const p = { ...DEFAULTS, ...options };
   for (let i = 0; i < f.n; i++) {
+    if (!who[i]) continue;
     head(f, i, p.burstSpeed * (0.25 + 0.75 * f.random()));
     f.turn[i] = p.turn * (2 * f.random() - 1);
   }
   f.pulls = [];
-  f.blast = { c, age: 0 };
+  f.blast = { c, age: 0, who };
+}
+
+// 클릭한 곳의 덩어리
+export function clumpAt(f, c, p = DEFAULTS) {
+  return clump(f.n, 4 * Math.PI, (i, j) => 2 - 2 * dot(f.x, 3 * i, f.x, 3 * j), (i) => 2 - 2 * dot(f.x, 3 * i, c, 0), p);
 }
 
 export function click(f, c, options = {}) {
   const p = { ...DEFAULTS, ...options };
-  if (!f.blast && density(f, c) > p.crowd) scatter(f, c, options);
+  const who = f.blast ? null : clumpAt(f, c, p);
+  if (who) scatter(f, c, who, options);
   else {
     f.pulls.push({ c, age: 0 });
     if (f.pulls.length > 4) f.pulls.shift();
@@ -78,13 +80,15 @@ export function step(f, dt, options = {}) {
   const p = { ...DEFAULTS, ...options };
   const { n, x, v } = f, a = new Float64Array(3 * n);
   const free = f.blast ? Math.min(1, (p.burst - f.blast.age) / 0.5) : 0; // 산개 중 1
-  const K = (p.K / n) * (1 - free), gap2 = p.gap * p.gap;
+  const flying = f.blast?.who, apart = f.blast && f.blast.age < p.apart ? flying : null;
+  const K = p.K / n, gap2 = p.gap * p.gap;
   const grip = f.pulls.reduce((m, c) => Math.max(m, Math.exp(-c.age / p.tau)), 0); // 끌리는 동안의 저항: 지나쳐 돌지 않게
   const mean = [0, 0, 0];
   for (let i = 0; i < 3 * n; i++) mean[i % 3] += x[i] / n;
 
   for (let i = 0; i < 3 * n; i += 3) {
     for (let j = i + 3; j < 3 * n; j += 3) {
+      if (apart && (apart[i / 3] || apart[j / 3])) continue;
       const c = dot(x, i, x, j), r2 = Math.max(0, 2 - 2 * c);
       const w = (K / 2) * (1 + r2 / (p.rho * p.rho)) ** -p.beta;
       const bi = dot(x, i, v, j), bj = dot(x, j, v, i), q = 1 + c;
@@ -100,7 +104,8 @@ export function step(f, dt, options = {}) {
 
   for (let i = 0; i < 3 * n; i += 3) {
     const speed = Math.sqrt(dot(v, i, v, i));
-    const back = (1 - free) * p.relax * (1 - speed / p.v0) - free * 0.9, bend = free * f.turn[i / 3];
+    const fly = flying?.[i / 3] ? free : 0;
+    const back = (1 - fly) * p.relax * (1 - speed / p.v0) - fly * 0.9, bend = fly * f.turn[i / 3];
     const X = [x[i], x[i + 1], x[i + 2]], side = cross(X, [v[i], v[i + 1], v[i + 2]]);
     for (let k = 0; k < 3; k++) a[i + k] += back * v[i + k] + bend * side[k] + p.sigma * mean[k];
     for (const { c, age } of f.pulls) {
