@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import yaml
@@ -16,6 +17,18 @@ def file_digest(path):
         for chunk in iter(lambda: stream.read(1024 * 1024), b''):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+# The tablet writes a new creation time into every export, even when the note is unchanged.
+EXPORT_STAMP = re.compile(
+    rb"/(?:CreationDate|ModDate)\s*\(D:[0-9+\-Z']{4,30}\)"
+    rb"|/ID\s*\[\s*<[0-9A-Fa-f]*>\s*<[0-9A-Fa-f]*>\s*\]")
+
+
+def same_note(a, b):
+    """True when two PDFs are identical apart from their export time and file ID."""
+    a, b = Path(a).read_bytes(), Path(b).read_bytes()
+    return a == b or EXPORT_STAMP.sub(b'', a) == EXPORT_STAMP.sub(b'', b)
 
 
 def atomic_text(path, text):
@@ -122,7 +135,7 @@ def publish_snapshot(source, published, output, data):
             relative = src.relative_to(source)
             dst, old = staged / relative, published / relative
             dst.parent.mkdir(parents=True, exist_ok=True)
-            if old.is_file() and file_digest(old) == file_digest(src):
+            if old.is_file() and same_note(old, src):  # otherwise git would store it again
                 os.link(old, dst)
                 result['reused'] += 1
             else:

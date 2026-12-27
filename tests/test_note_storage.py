@@ -57,6 +57,18 @@ class StorageTests(unittest.TestCase):
         self.assertEqual(yaml.safe_load(self.output.read_text()), {'new': True})
         self.assertEqual(result, {'reused': 1, 'copied': 1})
 
+    def test_new_export_time_alone_does_not_replace_the_published_pdf(self):
+        def pdf(when, ink): return b'%PDF-1.7 <</CreationDate(D:' + when + b')/Creator(PDFium)>> ' + ink
+        (self.published / 'kept.pdf').write_bytes(pdf(b'20261226151422', b'ink'))
+        (self.source / 'kept.pdf').write_bytes(pdf(b'20261227125846', b'ink'))
+        result = self.storage.publish_snapshot(self.source, self.published, self.output, {'new': True})
+        self.assertEqual((self.published / 'kept.pdf').read_bytes(), pdf(b'20261226151422', b'ink'))
+        self.assertEqual(result, {'reused': 1, 'copied': 1})
+        (self.source / 'kept.pdf').write_bytes(pdf(b'20261227125846', b'ink and more'))
+        result = self.storage.publish_snapshot(self.source, self.published, self.output, {'new': True})
+        self.assertEqual((self.published / 'kept.pdf').read_bytes(), pdf(b'20261227125846', b'ink and more'))
+        self.assertEqual(result, {'reused': 1, 'copied': 1})
+
     def test_copy_failure_keeps_old_pair(self):
         with patch.object(self.storage.shutil, 'copy2', side_effect=OSError('disk full')):
             with self.assertRaises(OSError):
