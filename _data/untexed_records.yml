@@ -105525,17 +105525,19 @@ records:
       Undergraduate/Topology/2. Algebraic Topology/Typical Quotient Spaces.pdf: 281.7
   '261227':
     baseline: false
-    total_ink_percent: 112.3
-    library_total_ink_percent: 64859.6
+    total_ink_percent: 285.3
+    library_total_ink_percent: 64944.1
     subject_ink_percent:
-      Road to GTM: 112.3
+      Road to GTM: 285.3
     folder_ink_percent:
-      Road to GTM/Algebra: 53.8
+      Road to GTM/Algebra: 226.8
       Road to GTM/Algebra/Commutative Algebra: 17.2
-      Road to GTM/Algebra/Module Theory: 36.6
+      Road to GTM/Algebra/Module Theory: 209.6
     file_ink_percent:
       Road to GTM/Algebra/Commutative Algebra/Domains.pdf: 17.2
-      Road to GTM/Algebra/Module Theory/Exact Sequence.pdf: 36.6
+      Road to GTM/Algebra/Module Theory/1. Module-Homomorphism.pdf: 51.6
+      Road to GTM/Algebra/Module Theory/3. Group of Homomorphisms.pdf: 43.2
+      Road to GTM/Algebra/Module Theory/Exact Sequence.pdf: 114.8
       Road to GTM/Doodles.pdf: 58.4
     subjects:
     - name: Research
@@ -105565,7 +105567,7 @@ records:
           url: /untexed-current/Research/Polynomial/Polynomial%20function.pdf
         folders: []
     - name: Road to GTM
-      ink_added_percent: 112.3
+      ink_added_percent: 285.3
       files:
       - name: Doodles
         raw_path: Road to GTM/Doodles.pdf
@@ -105576,7 +105578,7 @@ records:
       - name: Algebra
         label: Algebra
         raw_path: Road to GTM/Algebra
-        ink_added_percent: 53.8
+        ink_added_percent: 226.8
         files:
         - name: The Operations
           raw_path: Road to GTM/Algebra/The Operations.pdf
@@ -105681,7 +105683,7 @@ records:
         - name: Module Theory
           label: Module Theory
           raw_path: Road to GTM/Algebra/Module Theory
-          ink_added_percent: 36.6
+          ink_added_percent: 209.6
           files:
           - name: 0. Definition
             raw_path: Road to GTM/Algebra/Module Theory/0. Definition.pdf
@@ -105690,7 +105692,7 @@ records:
             url: /untexed-current/Road%20to%20GTM/Algebra/Module%20Theory/0.%20Definition.pdf
           - name: 1. Module-Homomorphism
             raw_path: Road to GTM/Algebra/Module Theory/1. Module-Homomorphism.pdf
-            ink_added_percent: 0.0
+            ink_added_percent: 51.6
             total_ink_percent: 120.3
             url: /untexed-current/Road%20to%20GTM/Algebra/Module%20Theory/1.%20Module-Homomorphism.pdf
           - name: 2. Algebra over a ring
@@ -105705,13 +105707,13 @@ records:
             url: /untexed-current/Road%20to%20GTM/Algebra/Module%20Theory/2.1%20Group%20algebra.pdf
           - name: 3. Group of Homomorphisms
             raw_path: Road to GTM/Algebra/Module Theory/3. Group of Homomorphisms.pdf
-            ink_added_percent: 0.0
-            total_ink_percent: 156.3
+            ink_added_percent: 43.2
+            total_ink_percent: 199.5
             url: /untexed-current/Road%20to%20GTM/Algebra/Module%20Theory/3.%20Group%20of%20Homomorphisms.pdf
           - name: Exact Sequence
             raw_path: Road to GTM/Algebra/Module Theory/Exact Sequence.pdf
-            ink_added_percent: 36.6
-            total_ink_percent: 227.2
+            ink_added_percent: 114.8
+            total_ink_percent: 268.5
             url: /untexed-current/Road%20to%20GTM/Algebra/Module%20Theory/Exact%20Sequence.pdf
           - name: Generation of modules
             raw_path: Road to GTM/Algebra/Module Theory/Generation of modules.pdf
@@ -107259,7 +107261,11 @@ records:
       ink_added_percent: 17.2
     modified:
     - path: Road to GTM/Algebra/Module Theory/Exact Sequence
-      ink_added_percent: 36.6
+      ink_added_percent: 114.8
+    - path: Road to GTM/Algebra/Module Theory/1. Module-Homomorphism
+      ink_added_percent: 51.6
+    - path: Road to GTM/Algebra/Module Theory/3. Group of Homomorphisms
+      ink_added_percent: 43.2
     moved_renamed: []
     deleted: []
     file_total_ink_percent:
@@ -107284,8 +107290,8 @@ records:
       Road to GTM/Algebra/Module Theory/1. Module-Homomorphism.pdf: 120.3
       Road to GTM/Algebra/Module Theory/2. Algebra over a ring.pdf: 8.8
       Road to GTM/Algebra/Module Theory/2.1 Group algebra.pdf: 174.2
-      Road to GTM/Algebra/Module Theory/3. Group of Homomorphisms.pdf: 156.3
-      Road to GTM/Algebra/Module Theory/Exact Sequence.pdf: 227.2
+      Road to GTM/Algebra/Module Theory/3. Group of Homomorphisms.pdf: 199.5
+      Road to GTM/Algebra/Module Theory/Exact Sequence.pdf: 268.5
       Road to GTM/Algebra/Module Theory/Generation of modules.pdf: 308.1
       Road to GTM/Algebra/Module Theory/Module over Polynomial ring.pdf: 124.3
       Road to GTM/Algebra/Module Theory/Tensor product.pdf: 635.8
