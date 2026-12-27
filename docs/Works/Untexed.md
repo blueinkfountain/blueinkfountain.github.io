@@ -5,6 +5,9 @@ has_children: true
 nav_order: 3
 ---
 
+<div class="note-drift" aria-hidden="true"></div>
+<script type="module" src="{{ '/assets/handwritten/drift.mjs' | relative_url }}"></script>
+
 # Handwritten notes.
 
 {% assign untexed_data = site.data.untexed_records %}
