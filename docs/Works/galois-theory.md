@@ -5,10 +5,13 @@ parent: Galois Theory​​
 subject: Algebra
 topic: Galois Theory
 nav_order: 2
+has_children: false
+grand_parent: Algebra​
 # 아래는 PDF에서 읽은 값입니다 (scripts/build_works.py)
 pdf: /assets/works/galois-theory.pdf
 created: 2026-10-20
 pages: 22
+statements: 22
 outline:
   - {title: "Introduction", page: 3, level: 1}
   - {title: "Preliminaries", page: 4, level: 1}
@@ -29,6 +32,4 @@ outline:
   - {title: "Summary", page: 16, level: 2}
   - {title: "Normal Basis Theorem", page: 17, level: 1}
   - {title: "Radical extension", page: 22, level: 1}
-has_children: false
-grand_parent: Algebra​
 ---
